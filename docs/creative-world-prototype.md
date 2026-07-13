@@ -1,53 +1,90 @@
-# Creative World Hackathon Prototype
+# YIC Creative Sanctuary Prototype
 
 ## Current Focus
 
-The goal of this pass is to make the footer feel like the actual bottom of the page, then make that bottom recede as the user tries to reach it.
+The prototype is now a bright creative sanctuary opening, with the next pass focused on intention and attention choreography.
 
-Do not implement the reveal, droop, world transition, or separate page extension until this invariant is correct.
+The first section should feel like a visitor enters a colorful makerspace-playground that was already alive before they arrived. The main composition rule is: design a morning, not a room.
 
-## Required Behavior
+## Stack
 
-The landing page should behave like a normal full-screen website:
+Use the existing static stack:
 
-- first viewport shows brand, headline, copy, and CTA;
-- footer is not visible on first load;
-- scrolling reveals the real footer naturally;
-- as the user approaches the footer, the page grows taller above it;
-- the footer remains the final visible page content and the last child of the page;
-- continued scroll must not visually pass the footer or expose anything beneath it;
-- nothing appears beneath the footer.
+- `index.html`
+- `styles.css`
+- `script.js`
+- no framework
+- no build step
+- no animation library
 
-## Visual Language
+## Experience Arc
 
-The page should remain editorial minimal:
+1. Playful double doors fill the viewport.
+2. A minimal cue invites entry.
+3. The doors open quickly and confidently.
+4. The camera pushes through the threshold.
+5. A white creative sanctuary appears as one composed room with foreground, midground, and background.
+6. The viewer follows three featured moments:
+   - plant-care drone crosses first and straightens a bent leaf;
+   - prosthetic arm flexes, pauses, then waves;
+   - breakthrough books become the static evidence beat.
+7. The scene settles toward a future empty workbench/CTA without making that the whole payoff.
 
-- warm off-white surface;
-- black/ink text;
-- strong serif headline;
-- one restrained action;
-- real footer content;
-- no floating page frame;
-- no droop, band, extension, glow, portal, or dark underlayer.
+## Visual Rules
+
+- Bright, white, colorful, and active.
+- Purposeful objects only; avoid generic decorative clutter.
+- No dark cyberpunk, neon-purple AI gradients, sterile lab, luxury portfolio, or cute cartoon styling.
+- Familiar objects should have changed missions.
+- Use code-built placeholder objects until custom assets exist.
+- The room should have one subject at a time.
+- Background details should invite curiosity without competing.
+- Evidence of work should cluster around the featured moments.
 
 ## Implementation Notes
 
-Use HTML/CSS/JS only.
+Primary structure:
 
-For this pass:
+- `.door-intro`
+- `.sanctuary-scene`
+- `.foreground-threshold`
+- `.background-habitat`
+- `.maker-island`
+- `.left-arm-station`
+- `.drone-flight-path`
+- `.book-focus`
+- `.cubby-grid`
+- `.prosthetic-arm-moment`
+- `.plant-drone-moment`
+- `.breakthrough-books`
+- `.printer-station`
+- `.future-workbench`
 
-- `.landing-page-plane` contains only nav, hero, and footer.
-- `.world-stage` and CTA can remain in markup but must be hidden/inert.
-- `script.js` should map browser scroll to `pageY` and a dynamic `--page-height`.
-- The page height should grow in the same page surface, above the footer.
-- The footer should approach the viewport but stay just out of reach once the growth behavior begins.
+`script.js` owns the main timing variables:
+
+- `--door-open`
+- `--camera-push`
+- `--sanctuary-reveal`
+- `--arm-flex`
+- `--arm-wave`
+- `--drone-care`
+- `--book-focus`
+- `--settle`
+
+## Placeholder Status
+
+- Architecture, catwalks, cubbies, printer, drone, books, and arm are CSS-built placeholders.
+- Future workbench is visible only as a direction marker.
+- Background habitat is intentionally quieter than the three hero beats.
+- No final event copy, schedule, FAQ, registration backend, or project gallery.
 
 ## Acceptance Criteria
 
-- First viewport reads as a beautiful full-screen landing page.
-- Footer is not visible initially.
-- Footer content is real: `YIC`, `Apply`, `Projects`, `Contact`, `June 2026`.
-- Footer begins to feel reachable as the user scrolls.
-- Continued scroll makes the page grow and keeps the footer from being fully passed.
-- No separate color band, shadow, or layer appears below the footer.
-- No `.page-extension`, `.page-droop`, or droop-band behavior remains.
+- Door opening is the strongest first moment.
+- The sanctuary reads as a physical room, not a dark abstract void.
+- Paused at any moment, there is one clear subject.
+- Objects feel like they are doing work, not floating for decoration.
+- The drone, arm, and book moments are legible in sequence.
+- The books imply someone found an answer and rushed back to build.
+- Mobile uses a simplified but coherent composition.
+- Reduced motion shows the opened sanctuary without intense movement.
