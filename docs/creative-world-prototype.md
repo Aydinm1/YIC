@@ -31,30 +31,25 @@ Each pass should focus on one specific cinematic beat:
 
 ## Current Surface
 
-The app currently uses `docs/build-static-clean.png` as the active static matte plate for the sanctuary.
+The app currently uses `docs/AI Image Upscaler (1).png` as the active background plate so we can judge the same composition with a sharper source image. The previous `docs/build.png` remains the original reference/source plate.
 
-`docs/build.png` remains the untouched concept reference.
+The visible implementation is background-driven again because this build image has the strongest environmental read. The image supplies the architecture, lighting, shelves, floor, plants, and overall mood. Code-owned animation layers will be added only for the specific parts we decide to animate.
 
-The static matte keeps:
+Current animated scope:
 
-- doorway foreground and threshold depth;
-- left bookshelf, column, and library mass;
-- circular skylight set into the observatory dome;
-- stacked balconies and corridors;
-- right greenery zone;
-- central commons and rear corridor.
+- environmental presence only:
+  - subtle pointer parallax;
+  - skylight god rays;
+  - slow dust motes;
+  - initial frame settle and atmosphere fade.
 
-The animated layers recreate the objects that need independent motion:
+Prepared future anchors:
 
-- drone patrol;
-- robotic arm catching a book and waving;
-- pottery wheel station;
-- foreground leaves;
-- skylight dust.
+- drone;
+- robotic arm;
+- turntable.
 
-This pass treats the image as a concept matte painting, not a final render. Static environment detail stays painted; purposeful moving objects sit above it as separate layers.
-
-The next creative decision should still be one concrete detail, not a full sanctuary decoration pass.
+The next creative decision should be which object to animate first and how it behaves.
 
 ## Shot Rule
 
@@ -92,27 +87,22 @@ The world should feel established, playful, crafted, technologically advanced, a
 
 ## Component Structure
 
-- `BuildFrameScene`: source-of-truth cinematic frame.
-- `StaticBackgroundPlate`: implemented inside `BuildFrameScene` as the imported `build-static-clean.png` image.
+- `BuildFrameScene`: active background-driven composition.
+- `EnvironmentPlate`: upscaled `docs/AI Image Upscaler (1).png`, using `docs/build.png` as the original reference.
 - `AtmosphereLayer`: subtle skylight bloom, haze, and bounce light over the plate.
-- `DustParticles`: subtle skylight dust.
-- `DroneAccent`: independent SVG drone layer.
-- `RoboticArmMoment`: independent arm animation layer.
-- `PotteryWheelStation`: independent table and rotating wheel layer.
-- `ForegroundLeaves`: independent leaf sway layer.
+- `DustLayer`: subtle particles drifting through skylight beams.
 - `ForegroundDoorFrame`: subtle edge/vignette depth aligned to the doorway.
+- `MotionLayerSlots`: invisible positioning anchors for future drone, arm, and turntable overlays.
 
-The current visible frame is a hybrid matte: static background plus independent animated layers. The older CSS-built observatory components may remain as scratch components, but they are not the active visual source of truth.
+Older sketch and matte components may remain as scratch components, but they are not the active visual source of truth.
 
 ## Current Composition Notes
 
-- Match `build.png` before adding new inventions.
-- Keep the shot cinematic, not diagrammatic.
-- Preserve occlusion: doorframe, bookshelf, column, balconies, greenery, and pottery table should block parts of the room.
-- The skylight, drone, left library, right pottery table, and rear corridor are the anchor regions.
-- Greyscale or muted color is acceptable for now, but the frame should still feel like the reference.
-- The baked-in reference drone, arm, pottery station, and humans should not remain in the static plate.
-- The environment should feel alive because a few objects do meaningful work, not because everything moves.
+- Let the active build plate carry the world.
+- Do not recreate architecture in CSS while this image is the active foundation.
+- Add animated objects as separate layers only when their behavior is intentional.
+- Preserve the existing camera, doorframe, column, skylight, library wall, balcony, plant, and floor relationships.
+- Environmental motion should remain restrained; it should make the space feel inhabited, not like a camera pan effect.
 
 ## Residents And Infrastructure
 

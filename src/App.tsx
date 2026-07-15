@@ -4,7 +4,7 @@ function App() {
   return (
     <main className="film-shell" aria-labelledby="page-title">
       <h1 id="page-title" className="sr-only">
-        YIC cinematic build frame prototype
+        YIC sanctuary world prototype
       </h1>
       <BuildFrameScene />
     </main>
