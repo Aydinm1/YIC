@@ -42,14 +42,17 @@ Current animated scope:
   - skylight god rays;
   - slow dust motes;
   - initial frame settle and atmosphere fade.
+- librarian arm:
+  - book enters with velocity;
+  - arm reaches from behind the pillar in an athletic catch;
+  - motion is currently pose-first: rest, book keyframes, catch, absorb, return.
 
 Prepared future anchors:
 
 - drone;
-- robotic arm;
 - turntable.
 
-The next creative decision should be which object to animate first and how it behaves.
+The next creative decision should be whether the arm's rest and catch poses are correct before adding another resident.
 
 ## Shot Rule
 
@@ -91,8 +94,12 @@ The world should feel established, playful, crafted, technologically advanced, a
 - `EnvironmentPlate`: upscaled `docs/AI Image Upscaler (1).png`, using `docs/build.png` as the original reference.
 - `AtmosphereLayer`: subtle skylight bloom, haze, and bounce light over the plate.
 - `DustLayer`: subtle particles drifting through skylight beams.
+- `RobotArmCatchMoment`: pose-first transparent arm prototype using `docs/transparentArm.png`.
+  - Full-arm layer first, not segmented slices, to avoid visible joint tearing.
+  - Base is hidden behind the foreground pillar; no brown socket.
+  - Detailed pose plan lives in `docs/robot-arm-catch-plan.md`.
 - `ForegroundDoorFrame`: subtle edge/vignette depth aligned to the doorway.
-- `MotionLayerSlots`: invisible positioning anchors for future drone, arm, and turntable overlays.
+- `MotionLayerSlots`: invisible positioning anchors for future drone and turntable overlays.
 
 Older sketch and matte components may remain as scratch components, but they are not the active visual source of truth.
 
@@ -117,10 +124,12 @@ Older sketch and matte components may remain as scratch components, but they are
 ### Librarian Arm
 
 - Mounted to the left bookshelf with enough reach to catch falling books.
-- A book falls from a chute above.
-- It catches and shelves it in one fluid movement.
-- It notices the visitor, gives a confident flex and small wave.
-- Competent, vain, mischievous.
+- A book enters with force, as if from a chute or shelf system.
+- The arm does not chase it; it glides into the catch early.
+- Shoulder, forearm, wrist, gripper, and book motion overlap.
+- It catches the book without a jolt, turns it as if reading the title, then shelves it.
+- After completion it flexes once or twice, then resets for the next book.
+- Competent, vain, mischievous, and almost lazy in its mastery.
 
 ### Background
 

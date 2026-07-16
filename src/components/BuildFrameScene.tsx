@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef } from "react";
 import gsap from "gsap";
 import buildPlate from "../../docs/AI Image Upscaler (1).png";
+import RobotArmCatchMoment from "./RobotArmCatchMoment";
 import useReducedMotion from "./useReducedMotion";
 
 const dustMotes = Array.from({ length: 34 }, (_, index) => ({
@@ -123,7 +124,7 @@ function BuildFrameScene() {
 
         <div className="motion-layer-slots" aria-hidden="true">
           <div className="motion-slot motion-slot-drone" data-future-layer="drone" />
-          <div className="motion-slot motion-slot-arm" data-future-layer="robotic-arm" />
+          <RobotArmCatchMoment />
           <div className="motion-slot motion-slot-turntable" data-future-layer="turntable" />
         </div>
 
