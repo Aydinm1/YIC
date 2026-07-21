@@ -1,12 +1,12 @@
 import { useLayoutEffect, useRef } from "react";
 import gsap from "gsap";
-import transparentArm from "../../docs/transparentArm.png";
+import robotArm from "../../docs/robotArm.png";
 import useReducedMotion from "./useReducedMotion";
 
 const POSE_DEBUG: false | "rest" | "bookA" | "bookB" | "catch" | "absorb" = false;
 
 const REST_POSE = {
-  arm: { x: 0, y: 0, rotate: 96, scale: 0.92 },
+  arm: { x: 0, y: 0, rotate: 72, scale: 1.15 },
   book: { autoAlpha: 0, x: -208, y: -292, rotate: -22, scale: 0.76 },
 };
 
@@ -29,7 +29,7 @@ const ABSORB_POSE = {
 };
 
 const RETURN_POSE = {
-  arm: { x: 6, y: -12, rotate: 88, scale: 0.93 },
+  arm: { x: 6, y: -6, rotate: 68, scale: 1.13 },
   book: { autoAlpha: 1, x: -8, y: 34, rotate: 12, scale: 0.88 },
 };
 
@@ -41,7 +41,7 @@ function RobotArmCatchMoment() {
 
     const context = gsap.context(() => {
       gsap.set(rootRef.current, { autoAlpha: 1 });
-      gsap.set("[data-arm-full]", { transformOrigin: "11.5% 34%" });
+      gsap.set("[data-arm-full]", { transformOrigin: "36% 32%" });
       gsap.set("[data-book]", { transformOrigin: "50% 55%" });
       gsap.set("[data-arm-full]", REST_POSE.arm);
       gsap.set("[data-book]", REST_POSE.book);
@@ -103,13 +103,12 @@ function RobotArmCatchMoment() {
   return (
     <div ref={rootRef} className="robot-arm-catch-moment" data-shot-layer aria-hidden="true">
       <div className="robot-arm-shadow" />
-      <img className="robot-arm-full" data-arm-full src={transparentArm} alt="" draggable="false" />
+      <img className="robot-arm-full" data-arm-full src={robotArm} alt="" draggable="false" />
       <div className="caught-book" data-book>
         <span className="caught-book-cover" />
         <span className="caught-book-spine" />
         <span className="caught-book-pages" />
       </div>
-      <div className="robot-arm-pillar-occlusion" />
     </div>
   );
 }

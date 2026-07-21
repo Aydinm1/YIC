@@ -126,6 +126,12 @@ function BuildFrameScene() {
           <div className="motion-slot motion-slot-drone" data-future-layer="drone" />
           <RobotArmCatchMoment />
           <div className="motion-slot motion-slot-turntable" data-future-layer="turntable" />
+          <div
+            className="robot-arm-foreground-mask"
+            data-shot-layer
+            aria-hidden="true"
+            style={{ backgroundImage: `url(${buildPlate})` }}
+          />
         </div>
 
         <div className="foreground-door-depth" data-shot-layer data-door-depth aria-hidden="true">
