@@ -122,7 +122,7 @@ function BuildFrameScene() {
           ))}
         </div>
 
-        <div className="motion-layer-slots" aria-hidden="true">
+        <div className="motion-layer-slots">
           <div className="motion-slot motion-slot-drone" data-future-layer="drone" />
           <RobotArmCatchMoment />
           <div className="motion-slot motion-slot-turntable" data-future-layer="turntable" />
