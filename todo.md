@@ -1,6 +1,6 @@
 # YIC: practical website plan
 
-Updated: October 28, 2026. Status: planning; the existing app has not been replaced and the archive branch has not been created yet.
+Updated: October 28, 2026. Status: P0 archive and practical baseline completed. The creative prototype is backed up remotely; browser-only keyframes remain unverified. Full hub and application workflows follow in P1 onward.
 
 ## What we are building
 
@@ -10,15 +10,17 @@ Build our own submission workflow rather than collecting a Google Form and copyi
 
 ## 0. Preserve the creative work before changing the app
 
-- [ ] Create a dedicated branch such as `archive/creative-animation` from the current prototype before replacing anything on `main`.
-- [ ] Verify that the branch contains the frame editor, drawing tools, animation code, images, and creative notes. Preserve the whole prototype together so future work can resume in context.
+- [x] Create `archive/creative-animation` from the current prototype before replacing anything on `main`.
+- [x] Verify that the branch contains the frame editor, drawing tools, animation code, images, and creative notes. Preserve the whole prototype together so future work can resume in context.
 - [ ] Check for browser-stored or downloaded editor work and export it if needed. A Git branch only preserves files committed to it; it does not capture browser storage.
-- [ ] Review and preserve any remaining local work deliberately before switching branches or removing files.
-- [ ] Push the archive branch to origin and verify it is recoverable remotely.
-- [ ] Build the practical site on a working branch, then merge it into `main` after verification. Remove the prototype from the active app and move prototype-only code/assets out of the main tree once the archive is verified.
-- [ ] Keep a short archive pointer in the practical project's documentation, including how to run the prototype and restore exported editor work.
+- [x] Preserve the local lockfile updates, supplied logo screenshot, and plan in archive checkpoint `856b233`. The source tree and reference assets match the original committed prototype.
+- [x] Push the archive branch to origin and verify its remote hash: `856b233f8464143c657d47c703704055b515cec1`. The archived prototype also passes `npm run build`.
+- [x] Merge the verified practical baseline from `chore/practical-site-baseline` into `main`. This baseline replaces the animation with a static holding page and removes prototype-only components, artwork, and dependencies. The full stakeholder hub remains P1.
+- [x] Keep the archive pointer in `README.md` and recovery/export instructions in `docs/creative-archive.md`.
 
-Repository snapshot at planning time:
+Browser data follow-up: the editor persists `yic-arm-animation-v1` in the original browser/origin. No prototype tab was exposed by the available browser connection, and no matching keyframe/animation export was found by filename in Downloads. Do not clear site data; see `docs/creative-archive.md` for exporting/restoring it. This checkbox stays open until that data is verified.
+
+Repository snapshot at planning time (historical context):
 
 - Current branch: `main`, commit `95f1f76` (`feat: add robotic arm animation editor`). Local `origin/main` points to `d77c0f8`; remote state has not been refreshed.
 - The app currently mounts `BuildFrameScene` from `src/App.tsx`.

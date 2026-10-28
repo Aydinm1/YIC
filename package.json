@@ -1,5 +1,5 @@
 {
-  "name": "yic-cinematic-prototype",
+  "name": "yic",
   "private": true,
   "version": "0.0.0",
   "type": "module",
@@ -10,8 +10,6 @@
     "typecheck": "tsc -b"
   },
   "dependencies": {
-    "gsap": "^3.12.5",
-    "lucide-react": "^1.25.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1"
   },
