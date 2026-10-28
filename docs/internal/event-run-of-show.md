@@ -1,0 +1,172 @@
+# YIC V2 — internal run of show
+
+Organizer planning reference, supplied October 28, 2026. **Internal only: do not copy this itinerary onto the public page or import it into the frontend.** Items below preserve the supplied sequence, including repeated arrival/departure groups. Clock times were not supplied. This is a working flow, not a finalized public schedule.
+
+Public-facing copy should stay at the four-day overview level. Keep the challenge/theme unreleased until organizers explicitly approve publication. Do not publish submission cutoffs from the earlier brief.
+
+## Day 1 · December 20
+
+- Staff Briefing (Itinerary and Assignments) + Breakfast
+- Bag check training
+- Bag check set up
+- Conference room set up
+- Participant arrival begins
+- SJC Arrival crew A
+- Crew A Check In
+- Bag check and bag tagging open
+- SJC Arrival crew B
+- Team Building Activities in Small Groups
+- Crew B Check In
+- SJC Arrival crew C
+- Crew C Check In
+- Boxed lunch available
+- SJC Arrival crew A
+- Team Building Activities in Large Group
+- Crew A Check In
+- SJC Arrival crew B
+- Room Access Time
+- Crew B Check In
+- SJC Arrival crew C
+- Crew C Check In
+- Innovators Reporting Time
+- Snack time
+- Welcome to YIC
+- Icebreaker
+- Evening Prayers
+- Activity: Student Intentions + Program Values
+- Dinner
+- Ethics on AI convo + workshop
+- Team Building Activities
+- House DMCs + dessert/snack
+- Meditation
+- Housekeeping and Reminders
+- end of day short message :)
+- Roommate agreements
+- Transition to hotel rooms
+- Innovators Lights Out
+- Team Debrief
+- Team Lights-Out
+
+## Day 2 · December 21
+
+- Staff Briefing (Itinerary and Assignments) + Breakfast
+- Innovators Wake Up
+- Innovator Morning Reporting Time
+- Morning Reflection
+- Breakfast + Participant Briefing
+- Load up bus
+- Transition to Google Huddle
+- Bathroom Break and Transition to Workspace
+- Opening Ceremonies
+- Team assignments
+- Rubric review
+- Toolkit: Technical skills building - how do LLMs work; Claude Co-Work; Vibe-Coding Softwares etc
+- Transition to small groups for tour and hand out walking snack
+- Google Tour
+- Gather point post-tour
+- Group pic at Google and bathroom break
+- Lunch arrival and set up
+- Lunch on the Lawn
+- Transition to workspace
+- Social Impact Workshop 1: Deep research, databases (Problem Statement Design)
+- Checkpoint 1: Does your group have a stable topic + thorough background research?
+- hot chocolate + Snack available + break
+- Workshop 2: Systems Thinking + Engineering Mentality Workshop - Building innovative solutions, feasibility, implementation workshop. How do you actually build something? (solution oriented)
+- Clean up google huddle space
+- Load up bus
+- Travel to Jamatkhana
+- Build time/team time
+- Transition to prayer time
+- Prayer Time
+- Meet and Greet with IPN
+- Dinner
+- Transition to hotel
+- EOD Checkpoint
+- House meeting + dessert
+- Innovators transition to hotel rooms
+- Room access
+- Lights out
+- Team debrief
+- Team lights-out
+
+## Day 3 · December 22
+
+- Staff Briefing (Itinerary and Assignments) + Breakfast
+- Innovators Wake Up
+- Morning Reflection
+- Breakfast + Participant Briefing
+- Build time/team time
+- SME 1 Pop Up - Optional
+- Advisors Check In/Office Hours
+- Experience Activity: Just Dance
+- Break
+- Lunch
+- Workshop 3: Storytelling + Slide Deck Building Workshop; Putting together a good demo
+- Build, test, pitch prep
+- SME 2 Pop Up - Optional
+- Room access
+- Innovators Reporting TIme
+- Snack Break
+- Experience Activity
+- Workshop 4: How to present well, coping with jitters (meditation breathing exercises), how to handle Q&A
+- Evening Prayer
+- Dinner
+- Panel: Leaders in AI/Technology
+- Team Time
+- Final EOD Checkpoint
+- House meeting + dessert
+- Innovators transition to hotel rooms
+- Room access
+- Lights out
+- Team debrief
+- Team lights-out
+
+## Day 4 · December 23
+
+- Staff Briefing (Itinerary and Assignments) + Breakfast
+- Innovators Wake Up
+- Check out - luggage tags
+- Morning Reflection
+- Tech and room set up for presentations
+- Breakfast + Participant Briefing
+- Team huddles
+- Judges Arrive and Onboarding
+- Guided Breathing Activity
+- Hackathon Closing Ceremonies Begin
+- Welcome Remarks
+- Innovator Voices
+- Judges Intro
+- Set up Pitch 1
+- Pitch 1
+- Set up Pitch 2
+- Pitch 2
+- Set up Pitch 3
+- Pitch 3
+- Set up Pitch 4
+- Pitch 4
+- Stretch Break and Snack Break
+- Welcome Back - Video Recap
+- Set up Pitch 5
+- Pitch 5
+- Set up Pitch 6
+- Pitch 6
+- Set up Pitch 7
+- Pitch 7
+- Audience Break
+- Set up Pitch 8
+- Pitch 8
+- Set up Pitch 9
+- Pitch 9
+- Judges Deliberation
+- Lunch Break
+- Award Ceremony
+- Final Group Pictures
+- Departure Crew A
+- Departure Crew B
+- Departure Crew C
+- Departure Crew A
+- Departure Crew B
+- Clean up and tear down
+- Final Debrief
+- Advisors and Facilitators Departure
+- Senior Team Departure

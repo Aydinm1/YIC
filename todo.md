@@ -1,12 +1,25 @@
 # YIC: practical website plan
 
-Updated: October 28, 2026. Status: P0 archive and practical baseline completed. The creative prototype is backed up remotely; browser-only keyframes remain unverified. Full hub and application workflows follow in P1 onward.
+Updated: October 28, 2026. Status: P0 archive and practical baseline completed. The creative prototype is backed up remotely; browser-only keyframes remain unverified. P1 event hub design is implemented locally with the V2 program brief; submission, judging, and gallery application workflows remain to be built.
 
 ## What we are building
 
 A clean, dependable hub for YIC, centered on team submissions, judging, and a lasting project gallery. Registrations have already happened. Selling the event and building a cinematic landing page are not the current priorities.
 
 Build our own submission workflow rather than collecting a Google Form and copying the answers around. A team's submission is the source of truth for judging, its public project page, and the event archive. Take inspiration from Devpost's workflow, scoped to what YIC actually needs.
+
+## Confirmed V2 program context
+
+See [the internal organizer program brief](docs/program-overview.md) for program features/outcomes and [the internal run of show](docs/internal/event-run-of-show.md) for the supplied operational sequence. These documents are planning references, not public page content.
+
+- Youth Innovation Challenge V2 · Bay Area · December 20–23, 2026.
+- In-person, residential experience for high school students; social impact, applied AI, youth leadership, and stronger connections with Ismaili peers.
+- Challenge/theme is unreleased. Keep its name and exact question out of the public page, metadata, and frontend bundle until organizers approve release. Discuss broad problem spaces without presenting them as the announced theme.
+- Public day overview: Day 1 arrival/community/early AI conversations; Day 2 teams/tools/research/workshops; Day 3 build/test/presentation practice; Day 4 pitches/awards/departures. Keep staff logistics, venue visits, prayer/session timings, and checkpoints in the internal run of show.
+- Remove the earlier Day 3 slide milestone from public copy. Actual submission deadline/timezone and portal locking rules remain unconfirmed; do not derive them from the daily overview.
+- Deliverable may be a prototype, app concept, demo, website, dashboard, chatbot, service model, or other solution output. Confirm when a live app link can be optional and what alternative artifacts are accepted.
+- Internal pitch planning includes problem/community, solution, tools/how it works, validation, limitations, and next steps. Keep the homepage showcase summary short; detailed requirements belong in the later team portal once confirmed, and are not a finalized scoring rubric.
+- Build pathways remain under discussion; planning leans toward AI-assisted prototyping. Do not present distinct tracks as finalized.
 
 ## 0. Preserve the creative work before changing the app
 
@@ -34,16 +47,20 @@ Do not reset `main` to an old commit or rewrite history to achieve the cleanup. 
 
 The first deliverable is a working, presentable page. The complete judging system does not have to block this milestone.
 
-- [ ] Replace the cinematic entry point with a simple, responsive YIC home page.
-- [ ] Use the supplied logo; keep the screenshot as a source reference and obtain a clean logo asset if available.
-- [ ] Use black/white as the foundation, with dark green and yellow sparingly for emphasis. The logo may retain its own colors. Aim for a restrained tech feel, readable type, clear spacing, and straightforward controls.
-- [ ] Give visitors a short explanation of YIC and clear routes to team submissions, judge access, and projects.
-- [ ] Include confirmed event details, deadline/timezone, resources, and support contact where available. Do not invent dates, rubric details, or contact information.
-- [ ] Handle unavailable features honestly: show a useful status message until they are ready. Avoid dead links or controls that imply a submission was saved when it was not.
-- [ ] Keep registration secondary; link to MachForm only if there is still a useful registration-related action.
+- [x] Replace the cinematic entry point with a simple, responsive YIC home page.
+- [x] Use the supplied logo from `src/assets/yic-logo.png`; the original screenshot remains the source reference. A clean logo can replace it when available.
+- [x] Use black/white as the foundation, with dark green and yellow sparingly for emphasis. The logo may retain its own colors. Aim for a restrained tech feel, readable type, clear spacing, and straightforward controls.
+- [x] Give visitors a short explanation of YIC and clear routes to team submissions, judge access, and projects.
+- [x] Include confirmed event dates/region and a high-level four-day overview. Keep detailed itinerary and deadlines off the homepage. Do not invent venues, resource links, support contacts, or rubric details.
+- [x] Handle unavailable features honestly: show a useful status message until they are ready. Avoid dead links or controls that imply a submission was saved when it was not.
+- [x] Keep registration secondary; link to MachForm only if there is still a useful registration-related action.
 - [ ] Check phone and desktop layouts, keyboard navigation, contrast, loading, and direct page links.
 
+Verification so far: TypeScript/production build and whitespace checks pass. The local server responds successfully; the browser accessibility tree includes the new page content, and the preview console has no errors after adding the favicon. Fonts and logo are bundled locally. Full visual/interaction QA is still pending: the native browser connection repeatedly lost the rendered page and reported concurrent user changes, so desktop/mobile screenshots and navigation interactions could not be reliably completed.
+
 Done when: stakeholders can open the page, understand the event hub, and find the relevant next step without needing the animation or an explanation of the interface. Any demo content is clearly identified.
+
+Public copy direction: keep the current layout and colors, use plain conversational wording, discuss possible problem spaces without revealing the theme, retain the four-day overview, and leave operational detail in internal planning documents. The separate final showcase section is removed; the learning section is shortened to mentor support and time with peers.
 
 ## 2. Define the shared workflow and data
 
@@ -64,7 +81,7 @@ Visitor → browses the gallery → opens a project → explores its live app, p
 ## 3. Team submission portal
 
 - [ ] Provide a clear way for the correct participant/parent to access their assigned team.
-- [ ] Let a team create and edit one submission: project title, description, live app URL, presentation upload, and optional supporting links/files.
+- [ ] Let a team create and edit one submission: project title, description, solution/demo link where applicable, presentation upload, and optional supporting links/files. Support non-app outputs once accepted alternative artifact rules are confirmed.
 - [ ] Show team and event context, submission status, required fields, and the deadline with timezone.
 - [ ] Save changes to the existing submission without requiring a fresh form or duplicate record. Show success and failure clearly and protect against accidental duplicate saves.
 - [ ] Validate required fields and links. Define allowed upload formats and size limits; handle upload failures and file replacement cleanly.
@@ -118,7 +135,7 @@ Done when: a visitor can browse published work and share an individual project U
 
 These do not block writing the plan or starting the hub layout. Resolve them before implementing behavior that depends on them.
 
-- Event name/edition, confirmed dates, submission deadline/timezone, support contact, and resource URLs.
+- Actual submission deadline/timezone, support contact, resource URLs, and approved participant logistics. Event name, region, dates, and internal operational sequence are supplied. Challenge release timing remains to be confirmed; do not publish the theme or derive deadline rules from the earlier Day 3 planning note.
 - Existing MachForm registration export/access, team assignments, and who manages them.
 - Team/parent access model and organizer accounts.
 - Judging rubric, judge assignments, aggregation/tie rules, and feedback release policy.
