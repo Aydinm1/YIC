@@ -1,0 +1,133 @@
+# YIC: practical website plan
+
+Updated: October 28, 2026. Status: planning; the existing app has not been replaced and the archive branch has not been created yet.
+
+## What we are building
+
+A clean, dependable hub for YIC, centered on team submissions, judging, and a lasting project gallery. Registrations have already happened. Selling the event and building a cinematic landing page are not the current priorities.
+
+Build our own submission workflow rather than collecting a Google Form and copying the answers around. A team's submission is the source of truth for judging, its public project page, and the event archive. Take inspiration from Devpost's workflow, scoped to what YIC actually needs.
+
+## 0. Preserve the creative work before changing the app
+
+- [ ] Create a dedicated branch such as `archive/creative-animation` from the current prototype before replacing anything on `main`.
+- [ ] Verify that the branch contains the frame editor, drawing tools, animation code, images, and creative notes. Preserve the whole prototype together so future work can resume in context.
+- [ ] Check for browser-stored or downloaded editor work and export it if needed. A Git branch only preserves files committed to it; it does not capture browser storage.
+- [ ] Review and preserve any remaining local work deliberately before switching branches or removing files.
+- [ ] Push the archive branch to origin and verify it is recoverable remotely.
+- [ ] Build the practical site on a working branch, then merge it into `main` after verification. Remove the prototype from the active app and move prototype-only code/assets out of the main tree once the archive is verified.
+- [ ] Keep a short archive pointer in the practical project's documentation, including how to run the prototype and restore exported editor work.
+
+Repository snapshot at planning time:
+
+- Current branch: `main`, commit `95f1f76` (`feat: add robotic arm animation editor`). Local `origin/main` points to `d77c0f8`; remote state has not been refreshed.
+- The app currently mounts `BuildFrameScene` from `src/App.tsx`.
+- Creative work lives in `src/components/`, `src/styles.css`, and `docs/`, including `docs/creative-world-prototype.md` and `docs/robot-arm-catch-plan.md`.
+- Existing uncommitted changes: `package-lock.json` dependency changes and the untracked logo screenshot, `Screenshot 2026-10-28 at 2.26.24 AM.png` (the actual filename contains a narrow space before AM). Keep these intact while arranging the archive.
+- Stack: Vite, React, TypeScript, GSAP. No production backend/auth/storage is established in the current app. Retain the existing frontend foundation unless a concrete requirement calls for a change.
+
+Do not reset `main` to an old commit or rewrite history to achieve the cleanup. Preserve the prototype, then make a normal replacement change. Its history remains available; its editor and animation should no longer be the main site's experience.
+
+## 1. First milestone: stakeholder-ready hub
+
+The first deliverable is a working, presentable page. The complete judging system does not have to block this milestone.
+
+- [ ] Replace the cinematic entry point with a simple, responsive YIC home page.
+- [ ] Use the supplied logo; keep the screenshot as a source reference and obtain a clean logo asset if available.
+- [ ] Use black/white as the foundation, with dark green and yellow sparingly for emphasis. The logo may retain its own colors. Aim for a restrained tech feel, readable type, clear spacing, and straightforward controls.
+- [ ] Give visitors a short explanation of YIC and clear routes to team submissions, judge access, and projects.
+- [ ] Include confirmed event details, deadline/timezone, resources, and support contact where available. Do not invent dates, rubric details, or contact information.
+- [ ] Handle unavailable features honestly: show a useful status message until they are ready. Avoid dead links or controls that imply a submission was saved when it was not.
+- [ ] Keep registration secondary; link to MachForm only if there is still a useful registration-related action.
+- [ ] Check phone and desktop layouts, keyboard navigation, contrast, loading, and direct page links.
+
+Done when: stakeholders can open the page, understand the event hub, and find the relevant next step without needing the animation or an explanation of the interface. Any demo content is clearly identified.
+
+## 2. Define the shared workflow and data
+
+Participant/parent → existing MachForm registration → organizer assigns a team → team builds in Lovable or equivalent → team edits its submission until the deadline → presents → published project appears in the gallery.
+
+Judge → signs in → sees assigned, unreviewed projects → opens a project → launches the live app and reviews slides → takes notes and scores against the rubric → submits feedback → continues to the next project.
+
+Visitor → browses the gallery → opens a project → explores its live app, presentation, and approved supporting materials.
+
+- [ ] Confirm how existing registrations become teams and who may edit each team's submission. Start with a controlled organizer import/assignment process; automatic MachForm sync is not required for the first release.
+- [ ] Choose backend, sign-in, database, file storage, and hosting based on the workflow. Keep this decision small and avoid selecting a stack before checking existing organizational accounts.
+- [ ] Define records for events, teams/memberships, submissions/files, judge assignments, rubric criteria, and reviews/scores.
+- [ ] Give every submission a stable ID tied to its team and event. Store links/files once; judging and gallery pages read that same record.
+- [ ] Define draft, submitted, locked, and published behavior. Keep judging access and public publication separate from team submission status.
+- [ ] Establish permissions: teams edit their own work; judges access assigned work; organizers manage teams, deadlines, assignments, and publication; visitors see published fields only.
+- [ ] Confirm what team names, participant names, files, and feedback may be public. Keep registration/contact data and private judging data out of public responses.
+
+## 3. Team submission portal
+
+- [ ] Provide a clear way for the correct participant/parent to access their assigned team.
+- [ ] Let a team create and edit one submission: project title, description, live app URL, presentation upload, and optional supporting links/files.
+- [ ] Show team and event context, submission status, required fields, and the deadline with timezone.
+- [ ] Save changes to the existing submission without requiring a fresh form or duplicate record. Show success and failure clearly and protect against accidental duplicate saves.
+- [ ] Validate required fields and links. Define allowed upload formats and size limits; handle upload failures and file replacement cleanly.
+- [ ] Provide a preview and explicit submit/update action. Avoid adding autosave unless it solves a real need.
+- [ ] Enforce the deadline on the server and show a readable locked state afterward. Define how organizers handle exceptional corrections.
+- [ ] Give organizers a basic view of teams, missing/incomplete submissions, and submitted projects.
+
+Done when: a team can submit, return later, edit before the deadline, and see the same saved result after signing in again. Another team cannot edit it, and edits after the deadline are rejected by the backend.
+
+## 4. Judging portal
+
+Replace paper sheets so feedback is legible and scores do not need manual tallying. Optimize for the time pressure of the event.
+
+- [ ] Give each judge a sign-in and a queue of assigned projects with pending/completed status.
+- [ ] Build one project review page with the description, live app link, slides, rubric, notes, scores, and feedback in easy reach.
+- [ ] Open the app and slides reliably; do not depend on every external app supporting embedding.
+- [ ] Confirm the rubric, score ranges, weights, required feedback, and completion rules before implementing totals.
+- [ ] Distinguish private judge notes from feedback intended for teams.
+- [ ] Save drafts so an interrupted review does not lose work. Make final submission and completion status explicit.
+- [ ] Validate scores and calculate totals on the server. Prevent duplicate final reviews for the same judge/project.
+- [ ] After submitting a review, make moving to the next unreviewed project obvious.
+- [ ] Give organizers a basic assignment/progress view and score export. Define aggregation and tie handling before using results to rank teams.
+- [ ] Provide a controlled way to release clean feedback to teams. Keep it private until organizers release it; automated email is optional.
+
+Done when: a judge can complete the full review loop without paper or manual arithmetic, drafts survive reloads, organizers can inspect progress/results, and teams cannot see private notes or unreleased feedback.
+
+## 5. Project gallery and event archive
+
+- [ ] Publish only organizer-approved submissions, using the existing submission records.
+- [ ] Create a browsable gallery with title, short description, team display name, and event.
+- [ ] Give each project a stable, shareable page with its team, description, live app, presentation, and approved supporting links/files.
+- [ ] Show useful empty and missing-file states; avoid requiring visitors to sign in to see public materials.
+- [ ] Add appropriate page titles and sharing metadata for project links.
+- [ ] Keep contact details, private notes, scores, and unreleased feedback outside the public gallery.
+- [ ] Associate projects with their event so future YIC editions can be archived without rebuilding the site or duplicating submissions.
+- [ ] Define publication timing and who can correct an archived project after the submission deadline.
+
+Done when: a visitor can browse published work and share an individual project URL, and the page uses the same submission data judges reviewed.
+
+## 6. Verify and launch
+
+- [ ] Walk through one real team journey: access → save → upload → return/edit → submit → deadline lock.
+- [ ] Walk through one real judge journey: assignment → app/slides → draft → scores → submit → next project.
+- [ ] Walk through publication: organizer publishes → visitor opens gallery/project URL → public files load.
+- [ ] Verify team/judge/visitor permissions on the backend, including direct API and file access.
+- [ ] Test failed saves/uploads, expired sessions, empty queues, invalid URLs, and deadline behavior.
+- [ ] Run typecheck/build and focused checks for permissions, deadline enforcement, and score calculations. Check the deployed version on phone and desktop.
+- [ ] Confirm hosting, persistent storage, a basic backup/export path, and who handles event-day support.
+
+## Inputs needed before the relevant phase
+
+These do not block writing the plan or starting the hub layout. Resolve them before implementing behavior that depends on them.
+
+- Event name/edition, confirmed dates, submission deadline/timezone, support contact, and resource URLs.
+- Existing MachForm registration export/access, team assignments, and who manages them.
+- Team/parent access model and organizer accounts.
+- Judging rubric, judge assignments, aggregation/tie rules, and feedback release policy.
+- Accepted presentation/file formats and upload limits.
+- Public identity/consent requirements and gallery publication timing.
+- Existing hosting/backend accounts and access needed to deploy.
+
+## Later: deliberately parked
+
+- Wall of love/testimonials.
+- Cinematic sanctuary, robotic arm/book catch, frame editor, drawing tools, scene experiments, and additional animation residents. Resume from the archive branch.
+- Expanded registration marketing, automatic MachForm sync, complex judge assignment automation, and broader Devpost-style features unless the event actually needs them.
+
+Priority order: preserve work → stakeholder hub → shared data/access → team submissions → judging → gallery/archive. Keep the first implementation small, and complete each working flow before adding polish or optional features.
