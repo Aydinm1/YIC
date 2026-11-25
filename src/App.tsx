@@ -1,4 +1,5 @@
-import logo from "./assets/yic-logo.png";
+import logo from "./assets/yic-bulb.svg";
+import brandSheet from "./assets/yic-brand-sheet.png";
 
 const days = [
   { date: "DEC 20", day: "01", title: "Arrive & connect", text: "Settle in and get to know everyone. We’ll share a meal, talk about what we want from the week, and get into our first conversations about AI." },
@@ -18,26 +19,20 @@ function App() {
     <>
       <a className="skip-link" href="#main">Skip to content</a>
       <header className="site-header">
-        <a href="#" className="brand" aria-label="YIC home"><img src={logo} alt="" width="42" height="42" /><span>YIC</span></a>
+        <a href="#" className="brand" aria-label="YIC home"><img src={logo} alt="" width="34" height="48" /><span>YIC</span></a>
         <nav aria-label="Main navigation"><a href="#explore">What to expect</a><a href="#program">Program</a><a className="nav-hub" href="#hub">Event hub <Arrow /></a></nav>
       </header>
       <main id="main">
         <section className="hero" aria-labelledby="page-title">
-          <div className="hero-topline"><span>Youth Innovation Challenge</span><span>Bay Area <span aria-hidden="true">/</span> Dec 20–23, 2026</span></div>
-          <div className="hero-main">
-            <div className="hero-copy">
-              <p className="eyebrow"><span className="signal" aria-hidden="true" /> For high school students</p>
-              <h1 id="page-title">What happens<br />when we put<br />our ideas <span>together?</span></h1>
-              <p className="hero-description">Spend four days in the Bay Area with other Ismaili high school students. Get to know each other, learn to use AI tools, and work on a project you’ll present together.</p>
-              <a className="button button-yellow" href="#hub">Go to the event hub <Arrow /></a>
-            </div>
-            <div className="challenge-map" aria-label="Our approach: understand, build, test, and share">
-              <div className="map-heading"><span>What we’ll work on</span><span aria-hidden="true">[ YIC / 2026 ]</span></div>
-              {[['Understand', 'Get to know the problem.'], ['Build', 'Try an idea with your team.'], ['Test', 'Find out what works.'], ['Share', 'Tell us what you learned.']].map(([verb, caption], index) => <div className="map-step" key={verb}><span className="map-index">0{index + 1}</span><div><span className="map-verb">{verb}</span><span className="map-caption">{caption}</span></div><span className="map-plus" aria-hidden="true">+</span></div>)}
-              <div className="map-bottom"><span>With help from mentors along the way</span><span aria-hidden="true">↗</span></div>
+          <div className="hero-copy">
+            <p className="eyebrow">Youth Innovation Challenge · 2026</p>
+            <h1 id="page-title">What happens when we put our ideas <span>together?</span></h1>
+            <p className="hero-description">Spend four days in the Bay Area with other Ismaili high school students. Get to know each other, learn to use AI tools, and work on a project you’ll present together.</p>
+            <div className="hero-actions">
+              <a className="button button-gold" href="#hub">Go to the event hub <Arrow /></a>
+              <span className="hero-date">December 20–23, 2026 · Bay Area</span>
             </div>
           </div>
-          <div className="hero-bottom"><span>Social impact</span><span>Applied AI</span><span>Youth leadership</span><span className="hero-bottom-note">Bay Area · December 2026</span></div>
         </section>
         <section className="section hub-section" id="hub" aria-labelledby="hub-title">
           <div className="section-heading"><div><p className="eyebrow">For participants, judges & visitors</p><h2 id="hub-title">The event hub</h2></div></div>
@@ -66,7 +61,7 @@ function App() {
           </div>
         </section>
       </main>
-      <footer className="site-footer"><div className="footer-top"><a className="brand" href="#" aria-label="Back to top">YIC</a><p>See you in December.</p><a className="text-link" href="#hub">Back to the hub ↑</a></div><div className="footer-bottom"><span>Youth Innovation Challenge</span><span>Bay Area · December 20–23, 2026</span></div></footer>
+      <footer className="site-footer"><div className="footer-top"><a className="brand" href="#" aria-label="Back to top">YIC</a><p>See you in December.</p><a className="text-link" href="#hub">Back to the hub ↑</a></div><div className="partner-marks" aria-label="Partner organizations"><span className="partner-mark partner-akysb"><img src={brandSheet} alt="Aga Khan Youth and Sports Board USA" width="1728" height="2304" loading="lazy" /></span><span className="partner-mark partner-civic"><img src={brandSheet} alt="Ismaili CIVIC" width="1728" height="2304" loading="lazy" /></span></div><div className="footer-bottom"><span>Youth Innovation Challenge</span><span>Bay Area · December 20–23, 2026</span></div></footer>
     </>
   );
 }

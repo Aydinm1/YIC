@@ -1,0 +1,15 @@
+/* Deliberate crops, without animation or review controls inside the composition. */
+.still-study{position:relative;width:100%;height:100svh;min-height:440px;overflow:hidden;background:var(--scene);color:var(--ink)}
+.study-header{position:absolute;inset:0 0 auto;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:30px;padding:31px 4.5%}
+.study-name,.study-hub{font-size:12px;line-height:1.4}.study-hub span{margin-left:18px}.study-name:hover,.study-hub:hover{text-decoration:underline}
+.study-artwork{position:absolute;left:50%;top:58%;height:110svh;width:73.3333svh;transform:translate(-50%,-50%)}
+.still-study[data-frame=lit] .study-artwork{top:53%;height:78svh;width:52svh}
+.still-study .glass-outline{opacity:.64}.still-study[data-frame=lit] .glass-outline{opacity:1}
+.still-study[data-frame=dark] .filament{opacity:.13;stroke:#deded9;stroke-dashoffset:0}
+.still-study[data-frame=dark] .filament-support{opacity:.15}
+.still-study[data-frame=lit] .ignition-point,.still-study[data-frame=lit] .ignition-core{opacity:0}
+.still-study .glass-warmth{opacity:0}.still-study .glass-reflection{opacity:.1}
+.still-study[data-frame=lit] .filament{stroke:#b47b13;stroke-width:1.1}
+.still-study[data-frame=lit] .filament-halo{opacity:.55;stroke-width:3.2}
+.still-study .light-rays{opacity:0}
+@media(max-width:600px){.study-header{padding:25px 22px;gap:20px}.study-name,.study-hub{font-size:10px}.study-hub span{margin-left:9px}.study-artwork{height:100svh;width:66.6667svh;top:58%}.still-study[data-frame=lit] .study-artwork{height:82svh;width:54.6667svh;top:54%}}
