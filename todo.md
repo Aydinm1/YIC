@@ -1,3 +1,11 @@
+## November 28 platform implementation checkpoint
+
+The approved landing page is promoted to the production entrypoint. The team, advisor, judge and organizer workspaces, Supabase migration/rubric seed, Google OAuth integration, private presentation storage, versioned submissions, rotating assignments, score imports, results, exports and feedback release are implemented locally. See [platform operations](docs/platform-operations.md) for exact setup and launch steps. The historical task list below predates this build.
+
+Validation uses the actual migration and RLS/RPC functions in PostgreSQL through PGlite plus isolated browser form tests. Live Google OAuth, hosted Supabase/Storage, the actual roster and Vercel deployment still require external setup; do not treat this checkpoint as an event-ready release. No real accounts have been provisioned or scores imported.
+
+---
+
 # YIC: practical website plan
 
 Updated: October 28, 2026. Status: P0 archive and practical baseline completed. The creative prototype is backed up remotely; browser-only keyframes remain unverified. P1 event hub design is implemented locally with the V2 program brief; submission, judging, and gallery application workflows remain to be built.

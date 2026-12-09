@@ -4,3 +4,11 @@ dist/
 docs/.DS_Store
 
 *.tsbuildinfo
+
+.env
+.env.*
+!.env.example
+.vercel/
+supabase/.temp/
+test-results/
+playwright-report/

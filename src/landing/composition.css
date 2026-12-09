@@ -1,0 +1,5 @@
+/* Date and location retained on the restored opening. */
+.poster-question-context{position:absolute;right:var(--edge);bottom:56px;margin:0;font-size:18px;line-height:1.4;text-align:right;opacity:var(--headline)}
+@media(max-width:700px){.poster-question-context{bottom:28px;font-size:14px}}
+@media(max-height:700px) and (min-width:701px){.poster-question-context{bottom:20px;font-size:14px}}
+@media(prefers-reduced-motion:reduce){.poster-question-context{opacity:1}}

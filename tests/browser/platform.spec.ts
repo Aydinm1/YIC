@@ -1,0 +1,527 @@
+import { test, expect, type Page } from "@playwright/test";
+const E = "20260000-0000-0000-0000-000000000001",
+  T = "team-one",
+  S = "submission-one",
+  user = "user-one";
+const content = {
+  title: "Community prototype",
+  description: "Our team is exploring an idea together.",
+  demo_url: "https://example.com/demo",
+  presentation_url: "https://example.com/presentation",
+  artifact_id: null,
+};
+function workspace() {
+  return {
+    event: {
+      id: E,
+      name: "YIC 2026",
+      timezone: "America/Los_Angeles",
+      submission_deadline: "2099-12-23T06:00:00Z",
+      submissions_open: true,
+      judging_open: true,
+      scoring_locked: false,
+      rubric_confirmed: true,
+      materials_verified: true,
+      support_owner: "Organizer",
+      current_checkpoint: 1,
+      feedback_released: false,
+      rubric_version: "2026-v1",
+    },
+    teams: [{ id: T, name: "Team One", presentation_order: 1, event_id: E }],
+    memberships: [{ email: "student@example.com", team_id: T }],
+    projects: [
+      {
+        team_id: T,
+        event_id: E,
+        content,
+        version: 1,
+        updated_at: new Date().toISOString(),
+        updated_by: "student@example.com",
+      },
+    ],
+    submissions: [
+      {
+        id: S,
+        event_id: E,
+        team_id: T,
+        number: 1,
+        content,
+        submitted_at: new Date().toISOString(),
+        submitted_by: "student@example.com",
+      },
+    ],
+    checkpoints: [
+      {
+        number: 1,
+        title: "Understanding the issue",
+        requirements: ["Name the problem.", "Separate facts and assumptions."],
+      },
+    ],
+    criteria: [
+      {
+        key: "impact",
+        title: "Impact",
+        elements: ["Who benefits?"],
+        levels: [
+          "Unclear",
+          "General benefit",
+          "Three elements",
+          "All elements",
+        ],
+        guidance: "",
+        position: 1,
+      },
+    ],
+    assignments: [
+      { team_id: T, checkpoint: 1, advisor_email: "advisor@example.com" },
+    ],
+    assessments: [],
+    reviews: [],
+    feedback: [],
+    artifacts: [],
+    roster: [
+      {
+        id: "r",
+        event_id: E,
+        email: "organizer@example.com",
+        name: "Organizer",
+        roles: ["organizer"],
+        active: true,
+      },
+      {
+        id: "a",
+        event_id: E,
+        email: "advisor@example.com",
+        name: "Advisor",
+        roles: ["advisor"],
+        active: true,
+      },
+      {
+        id: "j",
+        event_id: E,
+        email: "judge@example.com",
+        name: "Judge",
+        roles: ["judge"],
+        active: true,
+      },
+    ],
+    results: [
+      {
+        team_id: T,
+        name: "Team One",
+        progress: null,
+        pitch: null,
+        total: null,
+        checkpoint_count: 0,
+        review_count: 0,
+        expected_judges: 1,
+        complete: false,
+        stale_reviews: 0,
+        overall_rank: null,
+        progress_rank: null,
+      },
+    ],
+    audit: [],
+    awards: [],
+  };
+}
+async function connect(page: Page, role: string) {
+  const data = workspace();
+  const email = `${role}@example.com`;
+  const calls: { name: string; body: any }[] = [];
+  await page.addInitScript(
+    ({ email, user }) => {
+      localStorage.setItem(
+        "sb-yic-test-auth-token",
+        JSON.stringify({
+          access_token: "header.payload.signature",
+          refresh_token: "synthetic-test-only",
+          expires_at: 4102444800,
+          expires_in: 3600,
+          token_type: "bearer",
+          user: {
+            id: user,
+            email,
+            aud: "authenticated",
+            role: "authenticated",
+            app_metadata: { provider: "google" },
+            user_metadata: {},
+            created_at: "2026-01-01T00:00:00Z",
+          },
+        }),
+      );
+    },
+    { email, user },
+  );
+  await page.route("https://yic-test.supabase.co/**", async (route) => {
+    const url = new URL(route.request().url());
+    const name = url.pathname.split("/").pop()!;
+    let result: any = [];
+    const body =
+      route.request().method() === "POST"
+        ? route.request().postDataJSON()
+        : null;
+    calls.push({ name, body });
+    if (name === "roster")
+      result = [
+        {
+          id: "self",
+          event_id: E,
+          email,
+          name: role,
+          roles: [role],
+          active: true,
+        },
+      ];
+    else if (name === "workspace") result = data;
+    else if (name === "save_project") {
+      if (body.p_version === 1 && body.p_content.title === "Conflict") {
+        await route.fulfill({
+          status: 409,
+          json: {
+            code: "40001",
+            message:
+              "Another teammate saved changes. Reload the latest version before saving yours.",
+          },
+        });
+        return;
+      }
+      result = {
+        project: { ...data.projects[0], content: body.p_content, version: 2 },
+      };
+    } else if (name === "save_checkpoint") result = { version: 1 };
+    else if (name === "save_review") result = { version: body.p_version + 1 };
+    else if (name === "organizer_action") result = { ok: true };
+    else if (name === "import_scores")
+      result = {
+        valid: true,
+        replacements: false,
+        applied: body.p_apply,
+        rows: [{ row: 1, key: "Team One:1", replacement: false, error: null }],
+      };
+    else if (name === "user") result = { id: user, email };
+    await route.fulfill({ status: 200, json: result });
+  });
+  return { data, calls };
+}
+test("approved landing loads and access links are real routes", async ({
+  page,
+}) => {
+  await page.goto("/?view=page");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+    "What happens when we bring our ideas together?",
+  );
+  await expect(
+    page.getByRole("link", { name: "Advisor access" }),
+  ).toHaveAttribute("href", "/advisor");
+  await expect(
+    page.getByRole("link", { name: "Judge workspace" }),
+  ).toHaveAttribute("href", "/judge");
+});
+test("Google sign-in preserves a direct destination", async ({ page }) => {
+  await page.goto("/judge/projects/example");
+  await expect(page).toHaveURL(/login\?next=/);
+  await expect(
+    page.getByRole("button", { name: "Continue with Google" }),
+  ).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+    "Your workspace awaits.",
+  );
+});
+test("team save conflicts preserve unsaved input", async ({ page }) => {
+  const { calls } = await connect(page, "student");
+  await page.goto("/team");
+  await page.locator(".project-object").waitFor({ timeout: 45000 });
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Team One");
+  await page.getByLabel("Project name", { exact: true }).fill("Conflict");
+  await page.locator(".project-tools>summary").click();
+  await page.getByRole("button", { name: "Save draft", exact: true }).click();
+  await expect(page.getByRole("alert")).toContainText("Another teammate");
+  await expect(page.getByLabel("Project name", { exact: true })).toHaveValue(
+    "Conflict",
+  );
+  await expect(
+    page.getByRole("button", { name: "Reload latest draft" }),
+  ).toBeVisible();
+  expect(calls.filter((c) => c.name === "save_project")).toHaveLength(1);
+});
+test("team draft and explicit submission use distinct actions", async ({
+  page,
+}) => {
+  const { calls } = await connect(page, "student");
+  await page.goto("/team");
+  await page.locator(".project-object").waitFor({ timeout: 45000 });
+  await page.getByLabel("Project name", { exact: true }).fill("Saved idea");
+  await page.locator(".project-tools>summary").click();
+  await page.getByRole("button", { name: "Save draft", exact: true }).click();
+  await expect(page.getByRole("status")).toContainText("Draft saved");
+  expect(calls.find((c) => c.name === "save_project")?.body.p_submit).toBe(
+    false,
+  );
+  await page.getByRole("button", { name: "Update submission" }).click();
+  await expect
+    .poll(() => calls.filter((c) => c.name === "save_project").length)
+    .toBe(2);
+  expect(calls.filter((c) => c.name === "save_project")[1].body.p_submit).toBe(
+    true,
+  );
+});
+test("advisor reaches an assigned team and saves a zero", async ({ page }) => {
+  const { calls } = await connect(page, "advisor");
+  await page.goto("/advisor");
+  await page.getByLabel("0 · Not cleared").check();
+  await page
+    .getByLabel("Private observation")
+    .fill("Team has not cleared the checkpoint.");
+  await page.getByRole("button", { name: "Save checkpoint" }).click();
+  await expect
+    .poll(() => calls.some((c) => c.name === "save_checkpoint"))
+    .toBe(true);
+  expect(calls.find((c) => c.name === "save_checkpoint")?.body.p_score).toBe(0);
+});
+test("judge autosaves without disabling inputs and requires evidence", async ({
+  page,
+}) => {
+  const { calls } = await connect(page, "judge");
+  await page.goto("/judge/projects/" + T);
+  await page.getByRole("radio", { name: "4", exact: true }).check();
+  await page.getByLabel("Evidence").fill("Observed specific benefit.");
+  await expect
+    .poll(() => calls.filter((c) => c.name === "save_review").length)
+    .toBeGreaterThan(0);
+  await expect(page.getByLabel("Evidence")).toBeEnabled();
+  await expect(page.getByLabel("Evidence")).toHaveAttribute("required", "");
+  await page.getByLabel("Evidence").fill("Specific observed benefit.");
+  await page.getByRole("button", { name: "Next", exact: false }).click();
+  await page.getByLabel("Private notes").fill("Private notes stay separate.");
+  await page
+    .getByLabel("Feedback for the team")
+    .fill("Keep testing your assumptions.");
+  await page.getByRole("button", { name: "Complete review" }).click();
+  await expect
+    .poll(() =>
+      calls.some((c) => c.name === "save_review" && c.body.p_complete),
+    )
+    .toBe(true);
+});
+test("organizer import requires a preview and results stay provisional", async ({
+  page,
+}) => {
+  await connect(page, "organizer");
+  await page.goto("/organizer");
+  await page
+    .getByRole("navigation", { name: "Organizer sections" })
+    .getByRole("button", { name: "Paper scores & imports", exact: true })
+    .click();
+  await page.getByText("Paste CSV instead", { exact: true }).click();
+  await page
+    .getByLabel("Or paste CSV")
+    .fill(
+      "team,checkpoint,score,observation,scorer_email\nTeam One,1,2,Observed growth,advisor@example.com",
+    );
+  await expect(
+    page.getByRole("button", { name: "Apply validated import" }),
+  ).toHaveCount(0);
+  await page.getByRole("button", { name: "Preview import" }).click();
+  await expect(
+    page.getByRole("cell", { name: "Ready", exact: true }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("button", { name: "Apply validated import" }),
+  ).toBeEnabled();
+  await page.getByRole("button", { name: "Results", exact: true }).click();
+  await expect(
+    page.getByText("Results are provisional.", { exact: false }),
+  ).toBeVisible();
+});
+test("mobile workspaces fit and retain keyboard access", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 700 });
+  await connect(page, "advisor");
+  await page.goto("/advisor");
+  await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+  const overflow = await page.evaluate(
+    () => document.documentElement.scrollWidth > innerWidth,
+  );
+  expect(overflow).toBe(false);
+  await page.keyboard.press("Tab");
+  await expect(
+    page.getByRole("link", { name: "Skip to workspace" }),
+  ).toBeFocused();
+  await page.screenshot({
+    path: "test-results/advisor-mobile.png",
+    fullPage: true,
+  });
+});
+test("judge recovery is reconciled before restoration and cleared on sign-out", async ({
+  page,
+}) => {
+  await connect(page, "judge");
+  const key = `yic-review:${user}:${E}:${T}:judge@example.com`;
+  await page.addInitScript(
+    ({ key }) =>
+      localStorage.setItem(
+        key,
+        JSON.stringify({
+          version: 0,
+          draft: {
+            scores: { impact: 2 },
+            evidence: {},
+            notes: "Recovered thinking",
+            feedback: "Recovered feedback",
+          },
+        }),
+      ),
+    { key },
+  );
+  await page.goto("/judge/projects/" + T);
+  await expect(
+    page.getByRole("button", { name: "Restore unsaved review" }),
+  ).toBeVisible();
+  await page.getByRole("button", { name: "Restore unsaved review" }).click();
+  await page.getByRole("button", { name: "Notes and completion" }).click();
+  await expect(page.getByLabel("Private notes")).toHaveValue(
+    "Recovered thinking",
+  );
+  await page.getByRole("button", { name: "Sign out", exact: true }).click();
+  await expect(page).toHaveURL(/login/);
+  expect(
+    await page.evaluate((key) => localStorage.getItem(key), key),
+  ).toBeNull();
+});
+test("all workspaces are readable at desktop and mobile widths", async ({
+  browser,
+}) => {
+  for (const role of ["student", "advisor", "judge", "organizer"]) {
+    const context = await browser.newContext();
+    const page = await context.newPage();
+    await connect(page, role);
+    for (const width of [1280, 390, 320]) {
+      await page.setViewportSize({ width, height: 844 });
+      await page.goto(role === "student" ? "/team" : "/" + role);
+      await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+      expect(
+        await page.evaluate(
+          () => document.documentElement.scrollWidth > innerWidth,
+        ),
+      ).toBe(false);
+      await page.screenshot({
+        path: `test-results/${role}-${width}.png`,
+        fullPage: true,
+      });
+    }
+    await context.close();
+  }
+});
+test("the approved automatic entrance and reduced-motion fallback remain", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await expect(page.locator(".poster-study")).toHaveAttribute(
+    "data-intro",
+    "playing",
+  );
+  await expect(page.locator(".poster-study")).toHaveAttribute(
+    "data-intro",
+    "complete",
+    { timeout: 6000 },
+  );
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.reload();
+  await expect(page.locator(".poster-study")).toHaveAttribute(
+    "data-intro",
+    "complete",
+  );
+  await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+});
+
+test("failed judge saves keep the form and can be retried", async ({
+  page,
+}) => {
+  await connect(page, "judge");
+  let fail = true;
+  await page.route("**/rest/v1/rpc/save_review", async (route) => {
+    if (fail) {
+      await route.fulfill({
+        status: 503,
+        json: { message: "Connection interrupted. Please retry." },
+      });
+    } else await route.fallback();
+  });
+  await page.goto("/judge/projects/" + T);
+  await page.getByRole("button", { name: "Notes and completion" }).click();
+  await page.getByLabel("Private notes").fill("Do not lose this note.");
+  await expect(page.getByRole("alert")).toContainText("Connection interrupted");
+  await expect(page.getByLabel("Private notes")).toHaveValue(
+    "Do not lose this note.",
+  );
+  fail = false;
+  await page.getByRole("button", { name: "Save draft", exact: true }).click();
+  await expect(page.getByRole("status")).toContainText("Draft saved");
+});
+
+test("recovery from an older server version is never silently restored", async ({
+  page,
+}) => {
+  await connect(page, "judge");
+  await page.addInitScript(
+    ({ key }) =>
+      localStorage.setItem(
+        key,
+        JSON.stringify({
+          version: 99,
+          draft: {
+            scores: { impact: 2 },
+            evidence: {},
+            notes: "Older local note",
+            feedback: "",
+          },
+        }),
+      ),
+    { key: `yic-review:${user}:${E}:${T}:judge@example.com` },
+  );
+  await page.goto("/judge/projects/" + T);
+  await expect(
+    page.getByText(
+      "Unsaved work was found, but the server version has changed.",
+      { exact: false },
+    ),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("button", { name: "Restore unsaved review" }),
+  ).toHaveCount(0);
+  await page.getByRole("button", { name: "Notes and completion" }).click();
+  await expect(page.getByLabel("Private notes")).toHaveValue("");
+});
+
+test("unconfigured app reports pending setup without fake sign-in", async ({
+  page,
+}) => {
+  await page.goto("http://127.0.0.1:5178/login");
+  await expect(
+    page.getByText("Google sign-in is being connected.", { exact: false }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("button", { name: "Continue with Google" }),
+  ).toBeDisabled();
+});
+
+test("team draft recovery survives a reload without submitting", async ({
+  page,
+}) => {
+  const { calls } = await connect(page, "student");
+  await page.goto("/team");
+  await page.locator(".project-object").waitFor({ timeout: 45000 });
+  await page
+    .getByLabel("Project name", { exact: true })
+    .fill("Unsaved project revision");
+  page.once("dialog", (dialog) => dialog.accept());
+  await page.reload();
+  await expect(
+    page.getByRole("button", { name: "Restore project changes" }),
+  ).toBeVisible();
+  await page.getByRole("button", { name: "Restore project changes" }).click();
+  await expect(page.getByLabel("Project name", { exact: true })).toHaveValue(
+    "Unsaved project revision",
+  );
+  expect(calls.filter((c) => c.name === "save_project")).toHaveLength(0);
+});

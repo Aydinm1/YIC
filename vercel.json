@@ -1,0 +1,54 @@
+{
+  "framework": "vite",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "rewrites": [
+    {
+      "source": "/login",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/auth/callback",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/team",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/advisor",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/judge",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/judge/projects/:projectId",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/organizer",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/workspaces",
+      "destination": "/index.html"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        }
+      ]
+    }
+  ]
+}

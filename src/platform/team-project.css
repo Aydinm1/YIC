@@ -1,0 +1,789 @@
+/* A project sheet: one presentation surface and its editable project copy. */
+.portal[data-workspace="student"] .portal-main {
+  width: min(1480px, 100%);
+  padding-top: 34px;
+}
+.team-project-sheet {
+  max-width: 1240px;
+  margin: 0 auto;
+}
+.team-sheet-heading {
+  display: flex;
+  align-items: baseline;
+  gap: 18px;
+  margin-bottom: 24px;
+}
+.portal .team-sheet-heading h1 {
+  font:
+    550 23px/1.2 Bricolage,
+    sans-serif;
+  letter-spacing: -0.035em;
+  margin: 0;
+  color: #16332b;
+}
+.team-sheet-heading > span {
+  font-size: 14px;
+  color: #657268;
+}
+.team-sheet-heading .team-submission-state {
+  margin-left: auto;
+  font-size: 12px;
+}
+.portal .project-object-form {
+  max-width: none;
+  margin: 0;
+}
+.project-object {
+  display: grid;
+  grid-template-columns: 1.08fr 1fr;
+  border: 1px solid #16332b25;
+  background: #f4f1e9;
+  min-width: 0;
+}
+.presentation-stage {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  min-height: 560px;
+  min-width: 0;
+  padding: 28px 38px 22px;
+  background: #16332b;
+  color: #fbfaf7;
+  isolation: isolate;
+}
+.presentation-stage[data-dragging="true"] {
+  outline: 4px solid #e7a735;
+  outline-offset: -8px;
+  background: #214638;
+}
+.presentation-stage-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  font-size: 13px;
+  color: #fbfaf7b3;
+}
+.attachment-mark {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+}
+.attachment-mark > span {
+  color: #e7a735;
+}
+.presentation-sheet-symbol {
+  display: block;
+  width: 116px;
+  height: 142px;
+  color: #e7a735;
+  flex-shrink: 0;
+  transform: rotate(-6deg);
+}
+.portal .presentation-stage h2 {
+  color: #fbfaf7;
+  font:
+    550 clamp(40px, 4.5vw, 62px)/0.99 Bricolage,
+    sans-serif;
+  letter-spacing: -0.045em;
+  margin: 22px 0 20px;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.portal .presentation-upload-target {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  text-align: left;
+  gap: 0;
+  padding: 20px 0;
+  min-width: 0;
+  width: 100%;
+  color: #fbfaf7;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+}
+.portal .presentation-upload-target:hover:not(:disabled) {
+  background: transparent;
+}
+.presentation-upload-target .presentation-sheet-symbol {
+  align-self: flex-end;
+  margin: 4px 26px 8px 0;
+  transition: transform 0.18s;
+}
+.presentation-upload-target:hover .presentation-sheet-symbol {
+  transform: rotate(-2deg) translateY(-3px);
+}
+.presentation-upload-caption {
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  color: #fbfaf7b3;
+  line-height: 1.5;
+}
+.presentation-stage-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  font-size: 11px;
+  color: #fbfaf780;
+}
+.portal .presentation-stage .presentation-mode-link {
+  font-size: 13px;
+  border: 0;
+  border-radius: 0;
+  padding: 8px 0;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #fbfaf7;
+  background: transparent;
+}
+.portal .presentation-stage .presentation-mode-link:hover:not(:disabled) {
+  background: transparent;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+.presentation-attached,
+.presentation-working {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 36px 0;
+  min-width: 0;
+}
+.presentation-attached .presentation-sheet-symbol {
+  width: 146px;
+  height: 180px;
+}
+.presentation-attached .presentation-symbol-wrap {
+  padding: 8px 0 12px;
+}
+.portal .presentation-attached h2 {
+  font-size: clamp(28px, 3vw, 40px);
+  line-height: 1.1;
+  margin-top: 22px;
+  max-width: 430px;
+}
+.portal .presentation-attached .material-links {
+  justify-content: center;
+  gap: 16px;
+  margin: 0;
+}
+.portal .presentation-stage .material-links a {
+  color: #fbfaf7;
+  font-size: 14px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+.portal .presentation-stage .material-links button {
+  color: #fbfaf7;
+  font-size: 0;
+  border: 0;
+  background: transparent;
+  padding: 8px;
+  min-width: 44px;
+  min-height: 44px;
+}
+.presentation-stage .material-links button::after {
+  content: "↻";
+  font-size: 19px;
+}
+.presentation-change {
+  font-size: 12px;
+  color: #fbfaf7;
+  max-width: 100%;
+}
+.presentation-change > summary {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+  list-style: none;
+}
+.presentation-change > summary::-webkit-details-marker {
+  display: none;
+}
+.presentation-change[open] {
+  width: 100%;
+}
+.portal .presentation-change > button {
+  display: flex;
+  text-align: left;
+  width: 100%;
+  border: 0;
+  border-top: 1px solid #fbfaf725;
+  border-radius: 0;
+  padding: 10px 0;
+  min-height: 44px;
+  color: #fbfaf7;
+  font-size: 13px;
+  background: none;
+}
+.portal .presentation-change > button:hover:not(:disabled) {
+  color: #e7a735;
+  background: none;
+}
+.presentation-link-editor {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 36px 0;
+  min-width: 0;
+}
+.portal .presentation-link-editor > label {
+  width: 100%;
+  margin: 8px 0 18px;
+}
+.portal .presentation-link-editor input {
+  color: #fbfaf7;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid #fbfaf770;
+  border-radius: 0;
+  padding: 12px 0;
+  font-size: 22px;
+  width: 100%;
+}
+.presentation-link-editor input::placeholder {
+  color: #fbfaf770;
+}
+.portal .presentation-link-editor .presentation-attach-link {
+  background: #e7a735;
+  color: #16332b;
+  border: 0;
+  border-radius: 0;
+  font-size: 14px;
+  padding: 12px 18px;
+  display: flex;
+  gap: 32px;
+  min-height: 48px;
+}
+.portal
+  .presentation-link-editor
+  .presentation-attach-link:hover:not(:disabled) {
+  background: #efb84d;
+}
+.portal .presentation-link-error {
+  font-size: 13px;
+  color: #ffe4af;
+  margin: 0 0 14px;
+}
+.presentation-stage :focus-visible {
+  outline-color: #e7a735;
+}
+.project-object-copy {
+  padding: 38px 36px 28px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.project-title-field {
+  min-width: 0;
+}
+.project-title-field > label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+.portal .project-object-copy .project-name-input {
+  width: 100%;
+  display: block;
+  resize: none;
+  overflow: hidden;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  padding: 0;
+  font:
+    550 clamp(36px, 3.7vw, 52px)/1.04 Bricolage,
+    sans-serif;
+  letter-spacing: -0.04em;
+  color: #16332b;
+  min-height: 1.1em;
+  max-width: 100%;
+}
+.project-name-input::placeholder {
+  color: #16332b78;
+  opacity: 1;
+}
+.portal .project-object-copy .project-description-field {
+  display: flex;
+  margin: 28px 0 10px;
+  gap: 12px;
+  font-size: 12px;
+  color: #657268;
+}
+.portal .project-description-field textarea {
+  font:
+    400 17px/1.65 "Portal Sans",
+    sans-serif;
+  color: #16332b;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  min-height: 112px;
+  resize: vertical;
+}
+.project-description-field textarea::placeholder {
+  color: #16332b78;
+}
+.project-description-count {
+  font-size: 11px;
+  text-align: right;
+  opacity: 0;
+  transition: opacity 0.12s;
+}
+.project-description-field:focus-within .project-description-count {
+  opacity: 1;
+}
+.portal .project-object-copy .optional-material {
+  margin: 8px 0 0;
+  font-size: 13px;
+}
+.portal .project-object-copy .optional-material summary {
+  font-size: 13px;
+  min-height: 44px;
+  color: #526858;
+}
+.portal .project-object-copy .optional-material label {
+  margin: 12px 0;
+  font-size: 12px;
+}
+.portal .project-object-copy .optional-material input {
+  border: 0;
+  border-bottom: 1px solid #16332b50;
+  border-radius: 0;
+  font-size: 14px;
+  padding: 10px 0;
+}
+.portal .project-object-form .submission-actions {
+  padding: 22px 0 0;
+  margin-top: 0;
+  border-top: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px 32px;
+}
+.project-deadline {
+  font-size: 12px;
+  color: #657268;
+  margin-right: auto;
+}
+.portal .project-object-form .submission-actions .primary {
+  font-size: 16px;
+  min-height: 54px;
+  min-width: 216px;
+  padding: 14px 22px;
+}
+.portal .project-object-form .quiet-actions {
+  gap: 24px;
+}
+.portal .project-object-form .text-button {
+  font-size: 13px;
+}
+.portal .project-object-form .save-distinction {
+  margin: 12px 0 0;
+  font-size: 11px;
+  color: #738075;
+  text-align: right;
+}
+.portal .team-project-sheet > .submission-history {
+  margin: 24px 0 0;
+  border-top: 1px solid #16332b20;
+  padding-top: 4px;
+  font-size: 12px;
+}
+.portal .team-project-sheet > .notice {
+  margin-top: 16px;
+}
+.portal .team-project-sheet .feedback {
+  max-width: 780px;
+}
+@media (max-width: 1000px) {
+  .presentation-stage {
+    padding: 24px 26px;
+    min-height: 520px;
+  }
+  .project-object-copy {
+    padding: 30px 26px;
+  }
+  .portal .presentation-stage h2 {
+    font-size: 43px;
+  }
+  .portal .presentation-attached h2 {
+    font-size: 30px;
+  }
+  .portal .project-object-copy .project-name-input {
+    font-size: 38px;
+  }
+  .presentation-upload-caption {
+    font-size: 12px;
+    gap: 12px;
+  }
+  .presentation-stage-bottom {
+    font-size: 10px;
+    gap: 8px;
+  }
+  .presentation-upload-target .presentation-sheet-symbol {
+    margin-right: 8px;
+  }
+  .portal .project-object-form .submission-actions {
+    gap: 16px;
+  }
+  .project-deadline {
+    max-width: 220px;
+    line-height: 1.5;
+  }
+  .portal .project-description-field textarea {
+    font-size: 15px;
+  }
+}
+@media (max-width: 700px) {
+  .portal[data-workspace="student"] .portal-main {
+    padding-top: 20px;
+  }
+  .team-sheet-heading {
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+  }
+  .portal .team-sheet-heading h1 {
+    font-size: 22px;
+  }
+  .team-sheet-heading > span {
+    font-size: 12px;
+  }
+  .team-sheet-heading .team-submission-state {
+    font-size: 11px;
+  }
+  .project-object {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .presentation-stage {
+    min-height: 398px;
+    padding: 22px 24px 16px;
+  }
+  .presentation-stage-heading {
+    font-size: 12px;
+  }
+  .portal .presentation-stage h2 {
+    font-size: 47px;
+    margin-top: 14px;
+  }
+  .presentation-upload-target .presentation-sheet-symbol {
+    width: 90px;
+    height: 110px;
+    margin: 0 6px 0 0;
+  }
+  .presentation-upload-caption {
+    font-size: 12px;
+  }
+  .presentation-stage-bottom {
+    font-size: 10px;
+  }
+  .presentation-stage .material-links a {
+    font-size: 13px;
+  }
+  .portal .presentation-attached h2 {
+    font-size: 32px;
+  }
+  .presentation-attached .presentation-sheet-symbol {
+    width: 114px;
+    height: 140px;
+  }
+  .presentation-attached {
+    padding: 24px 0;
+  }
+  .presentation-link-editor {
+    padding: 22px 0;
+  }
+  .portal .presentation-link-editor input {
+    font-size: 20px;
+  }
+  .project-object-copy {
+    padding: 28px 24px 22px;
+  }
+  .portal .project-object-copy .project-name-input {
+    font-size: 40px;
+  }
+  .portal .project-description-field textarea {
+    font-size: 16px;
+    line-height: 1.6;
+  }
+  .portal .project-object-copy .project-description-field {
+    margin-top: 26px;
+  }
+  .portal .project-object-form .submission-actions {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 16px;
+    padding-top: 20px;
+  }
+  .project-deadline {
+    grid-column: 1/-1;
+    max-width: none;
+    font-size: 11px;
+  }
+  .portal .project-object-form .submission-actions .primary {
+    min-width: 0;
+    min-height: 50px;
+    font-size: 13px;
+    gap: 20px;
+    padding: 12px 16px;
+  }
+  .portal .project-object-form .quiet-actions {
+    gap: 18px;
+  }
+  .portal .project-object-form .text-button {
+    font-size: 12px;
+  }
+  .portal .project-object-form .save-distinction {
+    text-align: left;
+    font-size: 10px;
+    line-height: 1.5;
+  }
+}
+@media (max-width: 350px) {
+  .presentation-stage {
+    min-height: 376px;
+    padding: 20px 22px 14px;
+  }
+  .portal .presentation-stage h2 {
+    font-size: 40px;
+  }
+  .presentation-upload-caption {
+    font-size: 11px;
+    gap: 12px;
+  }
+  .portal .project-object-copy .project-name-input {
+    font-size: 34px;
+  }
+  .project-object-copy {
+    padding: 26px 22px;
+  }
+  .portal .presentation-stage .presentation-mode-link {
+    font-size: 12px;
+  }
+  .presentation-stage-bottom {
+    gap: 6px;
+    font-size: 9px;
+  }
+  .portal .project-object-form .submission-actions {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .portal .project-object-form .submission-actions .primary {
+    grid-row: 2;
+    justify-content: space-between;
+  }
+  .portal .project-object-form .quiet-actions {
+    justify-content: space-between;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .presentation-sheet-symbol,
+  .project-description-count {
+    transition: none !important;
+  }
+}
+
+.portal .submission-preview .project-object-copy > h2 {
+  font:
+    550 clamp(36px, 3.7vw, 52px)/1.04 Bricolage,
+    sans-serif;
+  letter-spacing: -0.04em;
+  margin: 0 0 28px;
+}
+.portal .submission-preview .project-object-copy > p {
+  font-size: 17px;
+  line-height: 1.65;
+}
+.portal .submission-preview .project-object-copy > a {
+  font-size: 13px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  margin-top: 16px;
+}
+.portal .submission-preview > button {
+  border: 0;
+  padding-left: 0;
+  min-height: 44px;
+  font-size: 13px;
+  margin-top: 18px;
+  background: transparent;
+}
+@media (max-width: 700px) {
+  .portal .submission-preview .project-object-copy > h2 {
+    font-size: 40px;
+  }
+  .portal .submission-preview .project-object-copy > p {
+    font-size: 16px;
+  }
+}
+
+/* The sheet carries the task; its header holds the secondary tools. */
+.team-sheet-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 14px;
+}
+.team-sheet-heading .team-submission-state {
+  margin: 0;
+  font-size: 12px;
+  color: #657268;
+}
+.project-tools {
+  position: relative;
+}
+.project-tools > summary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  list-style: none;
+  cursor: pointer;
+  color: #526858;
+  font:
+    400 27px/1 Bricolage,
+    sans-serif;
+}
+.project-tools > summary::-webkit-details-marker {
+  display: none;
+}
+.project-tools-menu {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 4px);
+  z-index: 25;
+  width: 170px;
+  padding: 5px 14px;
+  border: 1px solid #16332b30;
+  background: #fbfaf7;
+  box-shadow: 0 8px 24px #16332b0b;
+}
+.project-tools:not([open]) .project-tools-menu {
+  display: none;
+}
+.portal .project-tools-menu > button {
+  display: block;
+  text-align: left;
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  font-size: 13px;
+}
+.portal .project-tools-menu > button:hover:not(:disabled) {
+  background: transparent;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.portal .project-object-copy .project-demo-field {
+  margin: 20px 0 0;
+  gap: 8px;
+  font:
+    550 19px/1.2 Bricolage,
+    sans-serif;
+  letter-spacing: -0.02em;
+  color: #16332b;
+}
+.portal .project-demo-field input {
+  padding: 10px 0;
+  font:
+    400 16px/1.5 "Portal Sans",
+    sans-serif;
+  border: 0;
+  border-bottom: 1px solid #16332b40;
+  background: transparent;
+  border-radius: 0;
+  letter-spacing: 0;
+  color: #16332b;
+}
+.portal .project-object-form .submission-actions {
+  justify-content: space-between;
+}
+.portal .submission-window-note {
+  margin-top: 14px;
+  font-size: 12px;
+  text-align: right;
+}
+.presentation-link-editor > .presentation-sheet-symbol {
+  align-self: flex-end;
+  width: 78px;
+  height: 96px;
+  margin: 0 18px 4px 0;
+}
+.presentation-link-editor {
+  padding: 20px 0;
+}
+.portal .presentation-link-editor h2 {
+  margin-top: 14px;
+}
+@media (max-width: 700px) {
+  .team-sheet-heading {
+    gap: 10px;
+  }
+  .portal .project-object-copy .project-demo-field {
+    font-size: 18px;
+  }
+  .portal .project-object-form .submission-actions {
+    grid-template-columns: 1fr auto;
+    align-items: center;
+  }
+  .project-object-form .submission-actions .project-deadline {
+    grid-column: auto;
+  }
+  .presentation-link-editor > .presentation-sheet-symbol {
+    width: 65px;
+    height: 80px;
+    margin-right: 6px;
+  }
+}
+@media (max-width: 350px) {
+  .portal .team-sheet-heading h1 {
+    font-size: 21px;
+  }
+  .team-sheet-heading .team-submission-state {
+    font-size: 11px;
+  }
+  .portal .project-object-form .submission-actions {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .portal .project-object-form .submission-actions .primary {
+    grid-row: auto;
+  }
+  .presentation-link-editor > .presentation-sheet-symbol {
+    width: 55px;
+    height: 68px;
+  }
+}

@@ -1,0 +1,107 @@
+/* The question sweeps up-left as the wheel opens along its circular trajectory. */
+.poster-opening{height:calc(290svh - 84px);z-index:1}
+.poster-opening-stage{position:sticky;top:84px;height:calc(100svh - 84px);overflow:hidden;isolation:isolate;background:var(--paper);contain:paint}
+.poster-opening .poster-hero{position:absolute;inset:0;height:100%;padding-bottom:30px;transform-origin:35% 45%;will-change:transform}
+.poster-wheel{position:absolute;inset:0;height:100%;background:var(--paper);overflow:hidden;isolation:isolate;contain:paint;will-change:transform,clip-path;transform-origin:112% 58%}
+.poster-study[data-poster-ready=true] .poster-wheel .possibility-theme{visibility:visible}
+.poster-wheel-anchor{position:absolute;top:85svh;left:0;width:1px;height:1px;scroll-margin-top:84px;outline:none!important}
+.poster-wheel-anchor:focus-visible~.poster-opening-stage .possibility-heading{outline:2px solid #9c6c14;outline-offset:8px}
+.poster-opening+.poster-experience{margin-top:-28svh}
+@media(max-width:700px){.poster-opening{height:calc(290svh - 72px)}.poster-opening-stage{top:72px;height:calc(100svh - 72px)}.poster-wheel{transform-origin:112% 24%}.poster-wheel-anchor{scroll-margin-top:72px}.poster-wheel .possibility-heading{top:36px}}
+@media(max-height:700px) and (min-width:701px){.poster-opening .poster-hero h1{font-size:min(10.4vw,18svh)}.poster-opening .poster-together{font-size:min(16.1vw,27svh)}}
+@media(prefers-reduced-motion:reduce){.poster-opening{height:auto}.poster-opening+.poster-experience{margin-top:0}.poster-wheel-anchor{top:0}.poster-opening-stage{position:relative;top:auto;height:auto;overflow:visible;contain:none}.poster-opening .poster-hero{position:relative;height:auto;transform:none!important}.poster-wheel{position:relative;height:auto;transform:none!important;clip-path:none!important;padding:60px var(--edge);contain:none;overflow:visible}.poster-wheel .possibility-heading{position:static;transform:none;width:auto;margin-bottom:40px}.poster-wheel .possibility-orbit{display:none}.poster-wheel .possibility-accessible-list{position:static;width:auto;height:auto;clip-path:none;margin:0;padding:0;white-space:normal;overflow:visible;display:grid;list-style:none;gap:20px}.poster-wheel .possibility-accessible-list li{font:550 clamp(28px,5vw,64px)/1.1 Bricolage,sans-serif}}
+
+@media(prefers-reduced-motion:reduce){.poster-opening .poster-hero{min-height:calc(100svh - 84px)}.poster-wheel-anchor{top:calc(100svh - 84px)}}
+@media(prefers-reduced-motion:reduce) and (max-width:700px){.poster-opening .poster-hero{min-height:calc(100svh - 72px)}.poster-wheel-anchor{top:calc(100svh - 72px)}}
+
+/* The first day grows from a curved crest into the existing flat panel stack. */
+.poster-days-surface{background:transparent}
+.poster-day-scene-01 .poster-day-surface{border-top-color:transparent}
+.poster-day-crest{position:absolute;left:0;bottom:calc(100% - 1px);width:100%;height:var(--day-curve,0px);fill:var(--day-bg);pointer-events:none;display:block}
+@media(prefers-reduced-motion:reduce){.poster-day-crest{display:none}}
+
+/* A permanent heading and four real projects, in ordinary document flow. */
+.gallery-grid-section{position:relative;z-index:5;background:var(--forest);color:#f7f7f7;padding:72px var(--edge) 40px;margin-top:calc(-100svh + 84px);scroll-margin-top:84px}
+.gallery-grid-heading{margin:0 0 56px}
+.gallery-grid-heading h2{margin:0;font:550 clamp(56px,8.5vw,120px)/.98 Bricolage,sans-serif;letter-spacing:-.04em}
+.gallery-grid{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:64px 48px}
+.gallery-card .poster-project-preview{border:1px solid #ffffff20}
+.gallery-card .poster-project-primary{color:#f7f7f7;text-decoration:none}
+.gallery-card h3{font-size:28px;margin-top:18px}
+.gallery-card .poster-project-presentation{color:#bdc5c0;font-size:14px}
+.gallery-card :focus-visible{outline:2px solid #e7a735;outline-offset:5px}
+@media(max-width:700px){.gallery-grid-section{padding:44px var(--edge) 32px;margin-top:calc(-100svh + 72px);scroll-margin-top:72px}.gallery-grid-heading{margin-bottom:36px}.gallery-grid-heading h2{font-size:clamp(42px,10vw,64px)}.gallery-grid{grid-template-columns:1fr;gap:48px}.gallery-card h3{font-size:24px;margin-top:14px}}
+.poster-experience{background:var(--forest)}
+
+/* The compact closing follows the gallery naturally. */
+.poster-experience>.poster-footer{position:relative;z-index:6;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:end;gap:24px 48px;padding:28px var(--edge);background:var(--forest);color:#f7f7f7;border-top:0}
+.poster-experience>.poster-footer::before{content:'';position:absolute;top:0;left:var(--edge);right:var(--edge);height:1px;background:#ffffff24}
+.poster-experience>.poster-footer .poster-footer-copy>p{font-size:clamp(24px,2.5vw,32px);margin-bottom:12px}
+.poster-experience>.poster-footer .poster-footer-utilities{color:#aeb6b2;gap:6px 24px;font-size:12px}
+.poster-experience>.poster-footer .poster-replay{color:#f7f7f7;font-size:12px}
+.poster-experience>.poster-footer .poster-judge-access summary{font-size:12px;padding:5px 0}
+.poster-experience>.poster-footer .poster-judge-access p{font-size:13px;margin:4px 0}
+.poster-experience>.poster-footer .partner-marks{align-items:flex-end;gap:24px;flex-wrap:nowrap;justify-self:end}
+.poster-experience>.poster-footer .partner-mark{mix-blend-mode:screen;filter:grayscale(1) invert(1);opacity:.8}
+.poster-experience>.poster-footer .partner-akysb{width:139.7px;height:37.4px}
+.poster-experience>.poster-footer .partner-civic{width:75.9px;height:57.2px}
+.poster-experience>.poster-footer .partner-mark img{width:380.16px;height:506.88px}
+.poster-experience>.poster-footer .partner-akysb img{left:-21.56px;top:-218.68px}
+.poster-experience>.poster-footer .partner-civic img{left:-183.7px;top:-198.88px}
+.poster-experience>.poster-footer :focus-visible{outline:2px solid #e7a735;outline-offset:4px}
+@media(max-width:700px){
+ .poster-experience>.poster-footer{grid-template-columns:1fr;gap:22px;padding:24px var(--edge)}
+ .poster-experience>.poster-footer .poster-footer-copy>p{font-size:24px;margin-bottom:6px}
+ .poster-experience>.poster-footer .poster-footer-utilities{gap:4px 16px}
+ .poster-experience>.poster-footer .partner-marks{gap:20px;justify-self:start}
+ .poster-experience>.poster-footer .partner-akysb{width:114.3px;height:30.6px}
+ .poster-experience>.poster-footer .partner-civic{width:62.1px;height:46.8px}
+ .poster-experience>.poster-footer .partner-mark img{width:311.04px;height:414.72px}
+ .poster-experience>.poster-footer .partner-akysb img{left:-17.64px;top:-178.92px}
+ .poster-experience>.poster-footer .partner-civic img{left:-150.3px;top:-162.72px}
+}
+@media(prefers-reduced-motion:reduce){
+ .poster-experience>.poster-footer{margin:0}
+}
+
+
+/* All four days retain the same full-size stacking movement. */
+
+
+/* A dedicated type field turns as one body; its repeated lines then sweep left. */
+.gallery-type-track{position:relative;z-index:6;scroll-margin-top:84px;height:calc(100svh + var(--type-scroll-travel,210svh) - 84px);pointer-events:none}
+.gallery-type-stage{position:sticky;top:84px;height:calc(100svh - 84px);overflow:hidden;contain:paint;background:var(--paper);color:var(--forest);pointer-events:auto;will-change:transform}
+.gallery-type-field{position:absolute;left:50%;top:50%;width:180vmax;display:flex;flex-direction:column;align-items:center;transform-origin:50% 50%;will-change:transform;user-select:none}
+.gallery-type-row{display:flex;flex:none;gap:0;width:max-content;white-space:nowrap;font:650 clamp(96px,17svh,240px)/.78 Bricolage,sans-serif;letter-spacing:-.055em;will-change:transform,opacity}
+.gallery-type-row span{display:block;padding-right:.18em}
+.gallery-arrival-surface{position:relative;isolation:isolate;will-change:transform}
+.gallery-arrival-surface::before{content:'';position:absolute;inset:-72px calc(-1*var(--edge)) 0;z-index:-1;background:var(--forest);pointer-events:none}
+@media(max-width:700px){.gallery-type-track{height:calc(100svh + var(--type-scroll-travel,210svh) - 72px);scroll-margin-top:72px}.gallery-type-stage{top:72px;height:calc(100svh - 72px)}.gallery-arrival-surface::before{top:-44px}.gallery-type-row{font-size:clamp(64px,11svh,116px)}}
+@media(max-height:600px),(prefers-reduced-motion:reduce){.gallery-type-track{display:none}.gallery-grid-section{margin-top:0}.gallery-arrival-surface{transform:none!important;will-change:auto}}
+
+/* Balance the opening question on portrait screens without changing its hierarchy. */
+@media(max-width:700px),(min-width:701px) and (max-width:1000px) and (orientation:portrait){
+ .poster-opening .poster-hero{display:flex;align-items:center;padding-top:0;padding-bottom:0}
+ .poster-opening .poster-question-scene{width:100%}
+}
+@media(max-width:700px){
+ .poster-opening .poster-hero h1{font-size:clamp(28px,9.6vw,64px)}
+ .poster-opening .poster-setup{white-space:nowrap}
+ .poster-opening .poster-together{font-size:21vw}
+}
+/* Event context stays available within the existing closing composition. */
+.poster-event-details{scroll-margin-top:100px}
+.poster-event-details summary{display:flex;align-items:center;gap:12px;width:fit-content;min-height:44px;margin:0 0 8px;list-style:none;cursor:pointer;font:550 clamp(24px,2.5vw,32px)/1.1 Bricolage,sans-serif;letter-spacing:-.03em}
+.poster-event-details summary::-webkit-details-marker{display:none}
+.poster-info-toggle{font:400 14px/1 Bricolage,sans-serif;letter-spacing:0}
+.poster-event-details[open] .poster-info-toggle{transform:rotate(45deg)}
+.poster-event-info{display:flex;flex-wrap:wrap;gap:12px 28px;margin:8px 0 16px;color:#bdc5c0;font:400 14px/1.5 Bricolage,sans-serif}
+.poster-event-info p{margin:0}
+.poster-event-info strong{color:#f7f7f7;font-weight:550}
+.poster-experience>.poster-footer .poster-footer-utilities{font-size:13px;align-items:center}
+.poster-experience>.poster-footer .poster-footer-utilities>a,.poster-experience>.poster-footer .poster-replay{display:inline-flex;align-items:center;min-height:44px;font-size:13px}
+@media(max-width:700px){
+ .poster-experience>.poster-footer{gap:16px;padding:20px var(--edge)}
+ .poster-event-details{scroll-margin-top:88px}
+ .poster-event-details summary{font-size:24px;margin-bottom:6px}
+}

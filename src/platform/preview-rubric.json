@@ -1,0 +1,155 @@
+{
+  "checkpoints": [
+    {
+      "number": 1,
+      "title": "Understanding the issue",
+      "requirements": [
+        "Problem in one sentence, with no solution in it",
+        "Facts separate from assumptions; at least two sources, including a numerical database",
+        "Root cause and killing assumption marked; source tags on every line",
+        "Affected people and missing voices named",
+        "What AI can and cannot investigate",
+        "Confirm reflection is complete; never read private reflections"
+      ]
+    },
+    {
+      "number": 2,
+      "title": "Ethics of AI",
+      "requirements": [
+        "Commitment cards: two uses, two avoids and one grey use",
+        "Each card gives a rule, not only a worry",
+        "Self-assessment checklist completed"
+      ]
+    },
+    {
+      "number": 3,
+      "title": "Toolkit for building with AI",
+      "requirements": [
+        "Artifact saved and shown before leaving",
+        "First version and one revision saved",
+        "Verified Output Log: three claims traced to real sources"
+      ]
+    },
+    {
+      "number": 4,
+      "title": "Systems thinking",
+      "requirements": [
+        "Map arrows show relationships; symptoms and root causes distinguished",
+        "Who decides, who is heard and who is missing",
+        "Leverage point starred; one idea uses no app",
+        "Yearly cost, payer, operator and maintainer",
+        "Local limit addressed; likeliest failure and what changed",
+        "One-page scope: what it shows and why AI is used",
+        "Confirm reflection is complete without reading it"
+      ]
+    },
+    {
+      "number": 5,
+      "title": "Storytelling and presenting well",
+      "requirements": [
+        "Pitch covers all six parts and fits eight minutes",
+        "Demo works in the room on the pitch device",
+        "Fallback ready and every member knows its trigger",
+        "Hardest question has a written answer",
+        "Revision Log shows a change",
+        "Oral sign-off: each member answers the seven questions from memory"
+      ]
+    }
+  ],
+  "criteria": [
+    {
+      "key": "understanding",
+      "title": "Understanding of the problem",
+      "elements": [
+        "A real problem for real people, in one sentence",
+        "Named sources; evidence apart from assumptions",
+        "A root cause, not only symptoms",
+        "Who lives with it, decides and is missing",
+        "What changed in their thinking"
+      ],
+      "levels": [
+        "No clear problem, or solution stated as problem",
+        "One or two elements; most claims unsourced",
+        "Three elements clearly shown",
+        "Four or five elements backed by examples or sources"
+      ],
+      "guidance": "A solution stated as the problem is a 1.",
+      "position": 1
+    },
+    {
+      "key": "impact",
+      "title": "Impact",
+      "elements": [
+        "Who benefits and how life improves",
+        "How to know it worked in six months",
+        "Who could be hurt or left out",
+        "Works at larger scale or without the team"
+      ],
+      "levels": [
+        "Unclear who benefits",
+        "One or two elements; benefit general",
+        "Three elements",
+        "All four elements with examples"
+      ],
+      "guidance": "",
+      "position": 2
+    },
+    {
+      "key": "responsible_ai",
+      "title": "Responsible use of AI",
+      "elements": [
+        "AI used where it helps, with a reason",
+        "What AI could investigate and could not tell them",
+        "A claim verified or dropped",
+        "A decision kept with people, with a reason",
+        "Reflection names a prompt, a check and a fixed mistake"
+      ],
+      "levels": [
+        "No sign AI use was examined",
+        "One or two elements; reflection general",
+        "Three elements",
+        "Four or five elements; specific, honest reflection"
+      ],
+      "guidance": "The proposed privacy penalty is disabled pending approval.",
+      "position": 3
+    },
+    {
+      "key": "feasibility",
+      "title": "Feasibility",
+      "elements": [
+        "Yearly cost and who pays",
+        "Who runs and maintains it",
+        "A local limit and design response",
+        "Likeliest failure and what changed",
+        "Small clear scope"
+      ],
+      "levels": [
+        "None addressed",
+        "One or two elements; large or vague scope",
+        "Three elements",
+        "Four or five elements with a number or name"
+      ],
+      "guidance": "",
+      "position": 4
+    },
+    {
+      "key": "communication",
+      "title": "Communication",
+      "elements": [
+        "A real person in the first 30 seconds",
+        "Slide claims backed by a number or chart",
+        "Biggest number tied to a person, count and source",
+        "Fits eight minutes; answers in two or three sentences",
+        "Working demo or smooth fallback"
+      ],
+      "levels": [
+        "Cannot follow the pitch, or failed demo without fallback",
+        "One or two elements; unclear or over time",
+        "Three elements",
+        "Four or five elements; a stranger could retell it"
+      ],
+      "guidance": "Score what was said and shown, not voice, accent, confidence or polish.",
+      "position": 5
+    }
+  ]
+}
