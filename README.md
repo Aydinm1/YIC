@@ -1,45 +1,110 @@
-# YIC
+# YIC — Youth Innovation Challenge
 
-The chosen YIC experience: the animated bulb entrance, opening question, possibilities wheel, folding day cards, turning “Made at YIC” interlude, project gallery and compact closing. Built with React, Vite and Supabase.
+An interactive website and event platform for the Youth Innovation Challenge, taking place **December 20–23, 2026, in San Jose, California**.
 
-- `/`: the full animated bulb entrance and chosen landing page.
-- `/?view=page`: review shortcut that skips the entrance. Production visitors should use `/`.
-- **Start again** in the closing replays the entrance; reduced-motion preferences are respected.
-- `/team`: shared team drafts, presentation upload and versioned submission.
-- `/advisor`: assigned checkpoint scoring and observations.
-- `/judge`: project queue and private rubric reviews.
-- `/organizer`: roster, rotations, event controls, paper entry/imports, results and exports.
+The landing page moves from the original lightbulb entrance through a possibilities wheel, four program days, the “Made at YIC” type sequence and a gallery of student projects. Team submissions, advisor checkpoints, judging and event administration live in separate workspaces.
+
+Built with **React, TypeScript and Vite**, with **Supabase** for Google sign-in, database permissions and private presentation storage. Prepared for hosting on **Vercel**.
+
+## Run locally
+
+Use Node.js 24, matching the CI environment.
 
 ```sh
 npm ci
 npm run dev
-npm run build
-npm run typecheck
-npm test
 ```
 
-Google sign-in requires Supabase and Google OAuth configuration. Without it, the landing page runs and login clearly reports pending setup. Start with [platform setup and event operations](docs/platform-operations.md). No live service is implied by a passing local test.
+Open the address printed by Vite, normally [localhost:5173](http://localhost:5173/).
 
-The checked-in Supabase migration enforces access, deadlines, locking and scoring. The rubric seed comes from the organizer-provided November 2026 sheet; the proposed AI penalty is disabled. Preview and production must use separate projects.
+- `/` plays the lightbulb entrance.
+- `/?view=page` skips the entrance for reviewing the page.
+- **Start again** in the closing replays the entrance.
+- Reduced-motion preferences are respected.
 
-The approved source checkpoint, saved studies and earlier iterations remain in `work/`. Production builds use `src/`; modifying an archived study does not modify the live app. The earlier creative animation archive remains available on GitHub as described below.
+The landing page runs without backend credentials. Until Supabase and Google OAuth are connected, sign-in shows a setup message and remains disabled.
 
-## Creative prototype
+## Workspaces
 
-The cinematic scene, frame/animation editor, sketch components, source artwork, and creative notes are preserved on [`archive/creative-animation`](https://github.com/Aydinm1/YIC/tree/archive/creative-animation), checkpoint `856b233`.
+| Workspace | Route | Purpose |
+| --- | --- | --- |
+| Team | `/team` | Shared project drafts, presentation links or PDFs, and versioned submissions. |
+| Advisor | `/advisor` | Assigned teams, rotating checkpoints, scores and private observations. |
+| Judge | `/judge` | Submitted projects, rubric reviews, private notes and student-facing feedback. |
+| Organizer | `/organizer` | Rosters, teams, rotations, event controls, score imports, results and exports. |
 
-See [archive recovery instructions](docs/creative-archive.md) to run it in a separate checkout and recover browser-saved keyframes. Browser-only edits have not been verified or exported; the practical app does not clear their storage.
+Access is controlled by an organizer-managed roster. Google sign-in does not provide public registration or let users assign themselves roles.
 
-## Saved studies and source checkpoints
+For local interface testing without OAuth, the development server provides sample workspaces:
 
-The production page runs from `src/landing/PosterStudy.tsx`. Its original bulb entrance is retained, together with the December 9 earlier start to the type interlude’s turn. The added horizontal reading passage and screenshot-composition experiments are not active.
+```text
+/preview/team
+/preview/advisor
+/preview/judge
+/preview/organizer
+```
 
-The November 25 source checkpoint is saved in [work/light-lab](work/light-lab/README.md). Run it independently with `cd work/light-lab`, `npm ci`, and `npm run dev`, then open `http://127.0.0.1:5175/?hero=poster`. It includes the bulb entrance, theme wheel, day panels, authentic project gallery, continuous repeat browsing and integrated closing signature. Earlier source checkpoints are preserved in `work/light-study-archive/`. The active landing page and portals now run from the repository root. Nothing has been deployed.
+Sample data stays in the current browser. These routes and their sample-data adapter are excluded from production builds.
 
-## Deployment baseline
+## Connect Supabase and Google sign-in
 
-Use GitHub `main` as the source for the chosen experience. Import the repository into Vercel with root directory `.`, framework **Vite**, build command `npm run build` and output directory `dist`. The project is checked with Node.js 24 in CI.
+Copy the environment template:
 
-The landing page can deploy without Supabase configuration. Access links remain honest about pending Google sign-in setup; local `/preview/*` sample workspaces are excluded from production. Connect `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` only after configuring the separate Supabase projects and Google OAuth described in [platform operations](docs/platform-operations.md). No production database or OAuth credentials are provisioned by this checkpoint.
+```sh
+cp .env.example .env.local
+```
 
-`vercel.json` preserves direct workspace and OAuth callback URLs. `.vercelignore` keeps working studies, tests, database source and internal documentation out of Vercel uploads. Source checkpoints and local studies are retained for reference; they do not control the production page.
+Set the two frontend values:
+
+```dotenv
+VITE_SUPABASE_URL=https://YOUR_PROJECT.supabase.co
+VITE_SUPABASE_ANON_KEY=YOUR_PUBLISHABLE_OR_ANON_KEY
+```
+
+Use separate preview and production Supabase projects. Apply the migrations and seed, configure Google OAuth and callback URLs, then create the initial organizer roster entry. Keep service-role keys and the Google client secret out of frontend environment variables.
+
+See [platform setup and event operations](docs/platform-operations.md) for the complete setup, roster imports, scoring rules, feedback release and recovery procedures. Hosted authentication and storage must be rehearsed before event use; local tests do not replace that integration check.
+
+## Deploy to Vercel
+
+Import this repository using `main` as the production branch.
+
+| Setting | Value |
+| --- | --- |
+| Framework | Vite |
+| Root directory | `.` |
+| Build command | `npm run build` |
+| Output directory | `dist` |
+
+The landing page can deploy before backend setup. To enable the workspaces, configure the matching Supabase environment values in Vercel before building and complete the setup above.
+
+[`vercel.json`](vercel.json) handles direct workspace URLs and the OAuth callback. Production builds serve `dist`; the working studies under `work/` are separate from the active application.
+
+## Checks
+
+| Command | Checks |
+| --- | --- |
+| `npm run typecheck` | TypeScript. |
+| `npm run build` | TypeScript and the production bundle. |
+| `npm test` | Database policies, submissions, scoring, imports and motion calculations. |
+| `npm run test:e2e` | Browser journeys, responsive layouts, access flows and scrolling. |
+| `npm run preview` | Serves the built production app locally. |
+
+Browser tests use installed Google Chrome on macOS. On Linux, install Chromium and its dependencies with `npx playwright install --with-deps chromium` first. The browser checks start their own test servers.
+
+[GitHub Actions](.github/workflows/platform-ci.yml) runs installation, TypeScript, the production build, database tests and browser checks for pull requests and pushes to `main` or `codex/**`.
+
+## Repository guide
+
+| Location | Contents |
+| --- | --- |
+| [`src/landing/`](src/landing/) | Active landing page, bulb entrance and scroll-driven scenes. |
+| [`src/platform/`](src/platform/) | Authentication, role workspaces and application services. |
+| [`public/`](public/) | Fonts, project screenshots and partner artwork. |
+| [`supabase/`](supabase/) | Database migrations, seed data and server-side functions. |
+| [`tests/`](tests/) | Database, domain and browser checks. |
+| [`work/`](work/) | Saved source checkpoints and design studies. |
+
+The landing entrypoint is [`src/landing/PosterStudy.tsx`](src/landing/PosterStudy.tsx). Editing an archived study does not change the active page.
+
+The earlier creative prototype is preserved on [`archive/creative-animation`](https://github.com/Aydinm1/YIC/tree/archive/creative-animation). See [archive recovery instructions](docs/creative-archive.md) for that version.
