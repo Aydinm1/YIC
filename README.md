@@ -78,7 +78,7 @@ Import this repository using `main` as the production branch.
 
 The landing page can deploy before backend setup. To enable the workspaces, configure the matching Supabase environment values in Vercel before building and complete the setup above.
 
-[`vercel.json`](vercel.json) handles direct workspace URLs and the OAuth callback. Production builds serve `dist`; the working studies under `work/` are separate from the active application.
+[`vercel.json`](vercel.json) handles direct workspace URLs and the OAuth callback. Production builds serve `dist`. This repository contains the active application and required assets only.
 
 ## Checks
 
@@ -103,8 +103,9 @@ Browser tests use installed Google Chrome on macOS. On Linux, install Chromium a
 | [`public/`](public/) | Fonts, project screenshots and partner artwork. |
 | [`supabase/`](supabase/) | Database migrations, seed data and server-side functions. |
 | [`tests/`](tests/) | Database, domain and browser checks. |
-| [`work/`](work/) | Saved source checkpoints and design studies. |
 
-The landing entrypoint is [`src/landing/PosterStudy.tsx`](src/landing/PosterStudy.tsx). Editing an archived study does not change the active page.
+The landing entrypoint is [`src/landing/PosterStudy.tsx`](src/landing/PosterStudy.tsx).
 
-The earlier creative prototype is preserved on [`archive/creative-animation`](https://github.com/Aydinm1/YIC/tree/archive/creative-animation). See [archive recovery instructions](docs/creative-archive.md) for that version.
+## Development archive
+
+Earlier creative prototypes, design studies, alternate assets and development history are kept in the separate [YIC-archive repository](https://github.com/Aydinm1/YIC-archive). The active source tree contains only the current application; existing shared commit history is preserved.

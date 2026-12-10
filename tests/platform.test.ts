@@ -1,12 +1,7 @@
 import {PAGE_RHYTHM,rhythmProgress,wheelReadingProgress,explorationGain,wheelRadius,WHEEL_STEP_DEGREES,galleryTravelBudget} from '../src/landing/page-rhythm';
-import * as savedWheel from '../work/light-lab/src/possibility-wheel';
 import {heroWheelFrame,possibilityLayout,possibilityPosition} from '../src/landing/possibility-wheel';
 import {galleryKineticFrame,GALLERY_TYPE_ROWS} from '../src/landing/gallery-kinetic';
-import {galleryLayout} from '../src/landing/gallery-layout';
-import {gallerySelectionIndex,galleryProjectFocus} from '../src/landing/gallery-companion';
-import {BULB_OUTLINE,BULB_FILAMENT} from '../src/landing/Bulb';
-import {voidGalleryFrame,voidProjectPose,wheelCycleDelta} from '../src/landing/possibility-wheel';
-import { readFileSync } from "node:fs";
+import {IntroPlayback,INTRO_DURATION,revealGeometry} from "../src/landing/scroll";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { database } from "./database";
@@ -552,65 +547,23 @@ test("CSV round trips, formula-safe exports, callback safety and Pacific deadlin
   assert.equal(pacificInput("2026-12-23T06:25:00.000Z"), "2026-12-22T22:25");
 });
 
-test("approved opening, wheel and shared bulb geometry are preserved", () => {
-  for (const file of ["scroll.ts", "LayeredWordmark.tsx"]) {
-    assert.equal(readFileSync("src/landing/" + file, "utf8"), readFileSync("work/light-lab/src/" + file, "utf8"));
-  }
-  for(const [width,height] of [[1440,900],[768,1024],[390,844],[320,640]])for(const p of [0,.15,.5,1]){
-    const scene=height-(width<=700?72:84);
-    assert.deepEqual(heroWheelFrame(height*p,height,scene,false,width<=700,width),savedWheel.heroWheelFrame(height*p,height,scene,false,width<=700,width));
-    assert.deepEqual(possibilityLayout(2,p*5,width,scene,'Health'),savedWheel.possibilityLayout(2,p*5,width,scene,'Health'));
-    assert.equal(possibilityPosition(p),savedWheel.possibilityPosition(p));
-  }
-  const previous=readFileSync('work/light-lab/src/Bulb.tsx','utf8');
-  for(const path of [BULB_OUTLINE,BULB_FILAMENT])assert.ok(previous.includes(path));
-});
-
-test('continuous gallery travel follows native scrolling after the guarded Pitch entrance',()=>{
- for(const [width,height] of [[1440,900],[1280,720],[390,844],[320,640],[1280,600]]){
-  const before=voidGalleryFrame(0,width,height),arrival=voidGalleryFrame(height*.65,width,height);
-  assert.equal(before.entry,0);assert.equal(arrival.entry,1);
-  assert.equal(voidGalleryFrame(299,width,height,false,false,null,300).entry,1);
-  assert.ok(voidGalleryFrame(150,width,height,false,false,null,300).entry<1);
-  assert.equal(before.pitch.scale,1);assert.equal(arrival.pitch.hidden,true);
-  assert.equal(voidGalleryFrame(height*.65,width,height).nativeCursor,0);
-  assert.ok(Math.abs(voidGalleryFrame(height*(.65+.675),width,height).nativeCursor-1.5)<1e-8);
-  assert.ok(Math.abs(voidGalleryFrame(height*2,width,height).nativeCursor-3)<1e-8);
-  assert.ok(voidGalleryFrame(height,width,height).nativeCursor>voidGalleryFrame(height*.8,width,height).nativeCursor);
-  assert.equal(voidGalleryFrame(0,width,height,true).entry,1);
-  assert.equal(voidGalleryFrame(0,width,height,false,true).entry,1);
-  for(let i=0;i<4;i++)for(const cursor of [0,.5,3.99,4,8]){
-   const pose=voidProjectPose(i,cursor,1,width,height);
-   const front=voidProjectPose(0,0,1,width,height);
-   if(i===0&&cursor===0){assert.ok(Math.abs(pose.ry)<1e-9);assert.ok(Math.abs(pose.rz)<1e-9);}
-   if(i===1&&cursor===0){assert.ok(Math.abs(pose.ry)<1e-8);assert.ok(Math.abs(pose.rz)<1e-8);assert.equal(pose.y,front.y);assert.ok(pose.z<front.z);}
-   const repeat=voidProjectPose(i,cursor+4,1,width,height);
-   for(const key of ['x','y','z'])assert.ok(Math.abs(pose[key as keyof typeof pose]-repeat[key as keyof typeof repeat])<1e-8);
-  }
+test('the bulb entrance completes, dismisses smoothly and respects reduced motion',()=>{
+ const intro=new IntroPlayback(0);
+ assert.equal(intro.sample(0).running,true);
+ const completed=intro.sample(INTRO_DURATION);
+ assert.equal(completed.running,false);assert.equal(completed.reveal,1);assert.equal(completed.dock,1);
+ const dismissed=new IntroPlayback(0);const before=dismissed.sample(1000);
+ dismissed.dismiss(1000);assert.deepEqual(dismissed.sample(1000),before);
+ assert.equal(dismissed.sample(1160).running,false);
+ assert.equal(new IntroPlayback(0).sample(0,true).running,false);
+ for(const [width,height] of [[1440,900],[390,844]]){
+  const reveal=revealGeometry(width,height,width*.7,height*.3,1);
+  for(const [x,y] of [[0,0],[width,0],[0,height],[width,height]])assert.ok(reveal.radius>Math.hypot(x-reveal.x,y-reveal.y));
+  const wheel=heroWheelFrame(height*.85,height,height-(width<=700?72:84),false,width<=700,width,true);
+  assert.equal(wheel.handoff,1);assert.equal(wheel.wheelX,0);assert.equal(wheel.wheelY,0);
+  const focus=possibilityLayout(2,2,width,height,'Health');assert.equal(focus.scale,1);assert.equal(focus.opacity,1);
+  assert.equal(possibilityPosition(0),0);assert.equal(possibilityPosition(1),5);
  }
- assert.ok(wheelCycleDelta(0,-600,900,true)<0);
- assert.equal(wheelCycleDelta(0,-600,900,false),0);
- assert.equal(wheelCycleDelta(0,600,900,false),0);
- assert.ok(wheelCycleDelta(0,600,900,true)>0);
- assert.ok(wheelCycleDelta(-600,0,900,true)<0);
-});
-
-test('gallery selection names the foreground project across repeated and reverse laps',()=>{
- for(const [cursor,index] of [[0,0],[.49,0],[.51,1],[1,1],[2,2],[3,3],[4,0],[5,1],[-1,3],[-4,0],[-4.6,3]])assert.equal(gallerySelectionIndex(cursor),index);
- for(let i=0;i<4;i++)assert.equal(gallerySelectionIndex(i+40),i);
- assert.equal(galleryProjectFocus(0,0),1);assert.equal(galleryProjectFocus(1,1),1);assert.equal(galleryProjectFocus(2,0),0);
-});
-
-test('centred carousel arrivals remain square with a small travel angle',()=>{
- for(const [width,height] of [[1440,900],[1280,600],[390,844],[320,640]]){
-  const layout=galleryLayout(width,height),front=voidProjectPose(0,0,1,width,height,layout.cardWidth);
-  assert.equal(front.x,width*.5);assert.ok(Math.abs(front.ry)<1e-8);assert.ok(Math.abs(front.rz)<1e-8);
-  const moving=voidProjectPose(0,.5,1,width,height,layout.cardWidth);
-  assert.ok(Math.abs(moving.ry)<=5&&Math.abs(moving.ry)>0);
-  assert.equal(moving.y,front.y);
-  assert.ok(layout.captionY+60<height-(width<=700?72:84));
- }
- assert.equal(voidGalleryFrame(1000,1440,900,false,false,null,500,0).nativeCursor,0);
 });
 
 test('the kinetic type scene turns, winds up and clears horizontally with stable endpoints',()=>{

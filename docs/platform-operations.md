@@ -1,6 +1,6 @@
 # YIC platform setup and event operations
 
-The production entrypoint is now the approved landing page. Team, advisor, judge and organizer portals use Google sign-in and Supabase. No production services or accounts have been created by this change. The prior landing source and studies remain under `work/`.
+The production entrypoint is now the approved landing page. Team, advisor, judge and organizer portals use Google sign-in and Supabase. No production services or accounts have been created by this change. Creative studies and earlier versions are kept in the separate YIC-archive repository.
 
 ## Local build
 
@@ -72,34 +72,3 @@ Private observations and judge notes stay restricted. Student-facing feedback is
 ## Required hosted rehearsal
 
 Real Google OAuth, redirects, Supabase Storage upload/download and hosted RLS need a preview-project test before event use. Use synthetic accounts for cross-team access tests, then have organizers confirm their actual roster. Verify each role on phones and the event laptop, a 44-student save exercise, advisor rotation handover, a paper-score import, locked deadlines, feedback release/withdrawal, export access and replay/navigation back to the landing. There is no automatic gallery publication in v1.
-
-
-## Workspace content and review — December 5
-
-The three workspaces use one narrow composition, Bricolage headings, cream and forest colours and a single gold primary action. The Team form puts project name, description and one chosen presentation format first; optional prototypes and submission history stay in disclosures. Save draft and Preview are secondary actions. The Advisor screen opens one assigned team with three labelled scores and one private observation; requirements and assignment switching stay available on demand. Team/checkpoint forms warn before leaving unsaved changes. The Judge queue opens a review with one criterion at a time, followed by separate private notes and team feedback. Evidence is required for 1/4; completion validates all five scores even if a criterion was skipped. Judge drafts flush before same-app link navigation; failed saves retain the form. The local sample switcher is a compact closing control rather than a second header.
-
-Local preview is for content and interaction review. It does not establish that Google, hosted storage or a deployed Supabase project works. Before release, apply the migration and seed, configure the two frontend values and Google redirects, bootstrap the organizer, then load real roster/teams/rotations and perform the hosted rehearsal above. The actual production event stays closed until organizer settings are ready; open sample-preview settings do not touch it.
-
-
-Workspace polish validation: production build and TypeScript passed; nine existing unit/database checks passed. Twenty-one platform/preview browser checks passed, with the six preview checks repeated after final spacing refinements. Browser coverage includes desktop, portrait tablet, 390px and 320px layouts; an actual local PDF upload/reload; draft/submission separation; zero checkpoint scores; retained observations on cancelled assignment changes; all five judge steps; mandatory evidence; draft recovery; and save-before-navigation. Inspected the revised desktop and phone compositions. Confirmed that production assets contain no sample identities, fixture storage keys or preview chunks. Hosted Google/Supabase Storage and physical-device rehearsal remain pending configuration.
-
-
-## Presentation-led team study
-
-Saved the previous Team editor in `work/light-study-archive/yic-before-presentation-led-team-2026-12-05.zip`. The Team workspace now centres a single project sheet: a forest presentation surface and an editable cream title/description area. Empty PDF upload, link entry and attached presentation states share that surface. The gold sheet is a file-type symbol; no slide images or project artwork are invented. Uploaded filenames and authorized file links come from the actual attachment. Preview uses the same sheet in read-only form. Advisor, Judge and landing compositions are unchanged by this study.
-
-PDF selection and drop, HTTPS link attachment, replacement, removal, private downloads, shared drafts, optimistic conflicts, immutable submissions and cutoff checks remain connected to the existing services. File/link changes do not silently replace the submitted snapshot. Long titles and descriptions grow within the project object. The local sample adapter remains development-only; no new dependencies or deployment were introduced.
-
-Production build and TypeScript passed. Inspected empty and attached desktop states and 820px, 390px and 320px layouts, with no horizontal overflow or browser errors. Six focused team checks passed for save conflicts, explicit draft/submission actions, reload recovery, PDF persistence, dropped replacements and invalid replacement preservation. An earlier broad browser run was stopped after slow module startup caused unrelated timing failures; those results are not claimed as a full platform pass for this iteration. Hosted OAuth/storage and physical-device validation remain pending.
-
-Final follow-up: the three attachment/preview browser checks passed after the read-only project-sheet preview was added. Preview preserves unsaved project text and the current material link when returning to editing. The final production build/TypeScript check also passed.
-
-
-## Link-first team refinement
-
-Presentation links are now the default; PDF upload remains available as a secondary action and existing PDFs retain their attachment state. The demo/prototype field is always visible in the project sheet, without an Optional badge; non-app projects are still accepted. The header shows the assigned team and a plain Draft/Submitted state based on whether the current content matches the submitted snapshot. Internal version shorthand and the routine save-versus-submit helper sentence were removed. Save draft and Preview moved into the header's Project options menu, leaving the deadline and submission button below the sheet.
-
-Six focused browser checks passed for version conflicts, draft/submission separation, PDF persistence, link/drop replacement, invalid replacements and matching preview. Inspected desktop, 390px and 320px layouts, including the open menu: no overflow or browser errors. Production build/TypeScript passed.
-
-
-The local Organizer preview includes a synthetic 44-student roster and sample teams, submissions and provisional result rows. All eight organizer sections can be browsed; organizer mutations and PDF uploads are blocked in that preview rather than simulated as successful. Checked section navigation, mobile overflow and browser errors. Production organizer access still requires the real authenticated roster grant.
