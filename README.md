@@ -1,5 +1,7 @@
 # YIC — Youth Innovation Challenge
 
+**Connecting Supabase with the account owner? Start with the [setup-call checklist](docs/setup-call-checklist.md).**
+
 An interactive website and event platform for the Youth Innovation Challenge, taking place **December 20–23, 2026, in San Jose, California**.
 
 The landing page moves from the original lightbulb entrance through a possibilities wheel, four program days, the “Made at YIC” type sequence and a gallery of student projects. Team submissions, advisor checkpoints, judging and event administration live in separate workspaces.

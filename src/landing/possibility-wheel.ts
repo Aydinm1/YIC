@@ -40,8 +40,14 @@ export function drawPossibilityLabels(labels:HTMLElement[],progress:number,width
     if(reduced){label.removeAttribute('style');return;}
     const wheelItem=POSSIBILITY_WHEEL_ITEMS[index];
     const item=possibilityLayout(wheelItem.index,position,width,height,wheelItem.theme);
-    label.style.transform=`translate3d(${item.x}px,${item.y}px,0) translate(-100%,-50%) rotate(${item.rotation}deg) scale(${item.scale})`;
-    label.style.opacity=String(item.opacity);
+    const visible=item.opacity>0;
+    if(label.style.visibility!==(visible?'visible':'hidden'))label.style.visibility=visible?'visible':'hidden';
+    if(label.style.willChange!==(visible?'transform':'auto'))label.style.willChange=visible?'transform':'auto';
+    const opacity=String(item.opacity);
+    if(label.style.opacity!==opacity)label.style.opacity=opacity;
+    if(!visible)return;
+    const transform=`translate3d(${item.x}px,${item.y}px,0) translate(-100%,-50%) rotate(${item.rotation}deg) scale(${item.scale})`;
+    if(label.style.transform!==transform)label.style.transform=transform;
   });
 }
 /** Native vertical travel first; the curved left turn follows within the same 85svh handoff. */
@@ -76,4 +82,31 @@ export function wheelDayFrame(dayTop:number,height:number,header:number,themePro
   return {progress,lift:-height*.1*eased,headingOffset:height*.04*eased,
     carry:.75*eased*clamp((themeProgress-.85)/.15),
     curve:Math.min(90,height*.12)*(1-eased)};
+}
+
+/** A finite camera move: Pitch recedes, then four real projects pass through the scene. */
+export function voidGalleryFrame(distance:number,width:number,height:number,reduced=false,settled=false,focusIndex:number|null=null,runway=height*.65,travel=height*1.35) {
+  if(reduced)return {entry:1,cursor:0,nativeCursor:0,pitch:{y:0,z:0,scale:1,rx:0,rz:0,hidden:false},cardWidth:0};
+  const entry=settled||focusIndex!==null?1:clamp(distance/Math.max(1,runway-1));
+  const ease=entry*entry*(3-2*entry);
+  const nativeCursor=travel>0?clamp((distance-runway)/travel)*3:0;
+  const cursor=focusIndex??nativeCursor;
+  const scene=height-(width<=700?72:84);
+  return {entry,cursor,nativeCursor,pitch:{y:scene*1.8*ease,z:-800*ease,scale:1-.58*ease,rx:55*ease,rz:-9*ease,hidden:entry>=1},cardWidth:Math.min(width*(width<=700?.83:.55),scene*.96)};
+}
+export function voidProjectPose(index:number,cursor:number,entry:number,width:number,height:number,cardWidth=width*.55) {
+  const scene=height-(width<=700?72:84);
+  const distance=(((index-cursor+2)%4)+4)%4-2,away=Math.abs(distance);
+  const ease=entry*entry*(3-2*entry);
+  const turn=Math.sin(Math.PI*distance);
+  return {x:width*.5+distance*(cardWidth+(width<=700?8:24)),
+    y:scene*.5,
+    z:-30*away-900*(1-ease),scale:1-.025*Math.min(away,1),
+    ry:-5*turn,rz:1.2*turn,opacity:clamp((1.6-away)/.6),
+    layer:Math.round(100-away*20)};
+}
+/** Repeated browsing accepts vertical wheel input only inside the project area. */
+export function wheelCycleDelta(dx:number,dy:number,height:number,inProjectArea:boolean) {
+  const horizontal=Math.abs(dx)>Math.abs(dy);
+  return (horizontal?dx:inProjectArea?dy:0)/Math.max(1,height*.45);
 }

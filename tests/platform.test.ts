@@ -1,7 +1,8 @@
+import {readFileSync} from "node:fs";
 import {PAGE_RHYTHM,rhythmProgress,wheelReadingProgress,explorationGain,wheelRadius,WHEEL_STEP_DEGREES,galleryTravelBudget} from '../src/landing/page-rhythm';
 import {heroWheelFrame,possibilityLayout,possibilityPosition} from '../src/landing/possibility-wheel';
 import {galleryKineticFrame,GALLERY_TYPE_ROWS} from '../src/landing/gallery-kinetic';
-import {IntroPlayback,INTRO_DURATION,revealGeometry} from "../src/landing/scroll";
+import {IntroPlayback,INTRO_DURATION,revealGeometry,introFrame,posterIdentityTransform,posterIdentityKeyframes} from "../src/landing/scroll";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { database } from "./database";
@@ -639,3 +640,36 @@ test('wheel opens on Environment and gives the first themes time before accelera
 });
 
 
+
+test('inactive time does not consume the intro or its dismissal',()=>{
+ const intro=new IntroPlayback(100);
+ const before=intro.sample(600);intro.pause(600);
+ assert.deepEqual(intro.sample(5600),before);
+ assert.equal(intro.elapsed(5600),500);
+ intro.resume(5600);
+ assert.deepEqual(intro.sample(5700),{...introFrame(600),running:true});
+ intro.dismiss(5700);const dismissal=intro.sample(5780);intro.pause(5780);
+ assert.deepEqual(intro.sample(10780),dismissal);
+ intro.resume(10780);assert.equal(intro.sample(10860).running,false);
+});
+
+test('compositor keyframes preserve the approved logo travel at every sample',()=>{
+ for(const [width,height] of [[1440,900],[390,844]]){
+  const slot={left:32,top:20,width:82,height:44};
+  for(const keyframe of posterIdentityKeyframes({width,height},slot)){
+   const t=posterIdentityTransform({width,height},slot,introFrame(Number(keyframe.offset)*INTRO_DURATION));
+   assert.equal(keyframe.transform,`translate3d(${t.x}px,${t.y}px,0) scale(${t.scale})`);
+  }
+ }
+});
+
+
+test('the lightweight assembled mark uses the existing logo paths',()=>{
+ const asset=readFileSync('src/assets/yic-assembled.svg','utf8');
+ const letters=readFileSync('src/landing/LayeredWordmark.tsx','utf8');
+ const bulb=readFileSync('src/landing/Bulb.tsx','utf8');
+ for(const match of letters.matchAll(/const [yc] = '([^']+)'/g))assert.ok(asset.includes(match[1]));
+ for(const match of bulb.matchAll(/data-morph-to="([^"]+)"/g))assert.ok(asset.includes(match[1]));
+ assert.ok(asset.includes('viewBox="0 0 660 340"'));
+ assert.ok(asset.includes('translate(201 78) scale(.85)'));
+});

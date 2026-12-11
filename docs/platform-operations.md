@@ -12,7 +12,9 @@ npm run typecheck
 npm test
 ```
 
-Without backend configuration `/login` reports that Google sign-in is not connected. In the local development server only, it also links to `/preview/team`, `/preview/advisor` and `/preview/judge`, plus the view-only `/preview/organizer`. These use the same workspace components with labelled sample data saved on the current device, including local PDF files. The toolbar switches roles and resets sample drafts and scores. Example material links are placeholders. The preview adapter never calls Supabase. Preview routes, identities, fixtures and save simulation are excluded from production builds; production access always requires Google sign-in and roster authorization.
+For the exact owner-assisted setup, use the [setup-call checklist](setup-call-checklist.md). It separates the Google provider secret from the two frontend environment values and includes a fresh-project SQL installer and checks.
+
+Without backend configuration `/login` reports that Google sign-in is not connected. Local development includes `/preview/team`, `/preview/advisor`, `/preview/judge` and the view-only `/preview/organizer`. Production builds include these sample routes only when explicitly built with `VITE_ENABLE_DEMO=true`; leave this false on the main live site. Samples use browser-local fixtures, including local PDF files, and never grant access to real workspaces. The archive enables this flag for demos; normal production builds omit the sample modules.
 
 Database tests run the actual migration, policies and RPC functions in PostgreSQL through PGlite. Auth and storage schemas are small test fixtures, not a replacement Supabase deployment. Actual Google redirects and hosted file delivery need the integration rehearsal below.
 
